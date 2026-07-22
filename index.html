@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-language="zh">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -68,14 +68,17 @@
       background: linear-gradient(135deg, #f7fbff, #eef7ff);
       min-height: 500px;
       border: 1px solid rgba(191, 219, 254, 0.85);
+      perspective: 1300px;
     }
     .book-page {
-      animation: pageFlip 0.5s ease;
+      animation: pageFlip 0.62s cubic-bezier(0.2, 0.8, 0.2, 1);
       padding: 1.25rem;
+      transform-origin: left center;
     }
     @keyframes pageFlip {
-      from { opacity: 0; transform: translateX(28px); }
-      to { opacity: 1; transform: translateX(0); }
+      0% { opacity: 0; transform: translateX(32px) scale(0.98) rotateY(-7deg); }
+      65% { opacity: 1; }
+      100% { opacity: 1; transform: translateX(0) scale(1) rotateY(0deg); }
     }
     .sticker-card {
       border-radius: 1.2rem;
@@ -104,10 +107,31 @@
       100% { opacity: 0; transform: scale(1.35); }
     }
     .dialogue-bubble {
-      border-radius: 1rem;
-      padding: 0.9rem 1rem;
-      max-width: 90%;
+      border-radius: 1.1rem 1.1rem 1.1rem 0.35rem;
+      padding: 0.95rem 1rem;
+      max-width: min(88%, 34rem);
       line-height: 1.6;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .dialogue-bubble.role-b {
+      border-radius: 1.1rem 1.1rem 0.35rem 1.1rem;
+    }
+    .dialogue-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.65rem;
+    }
+    .dialogue-avatar {
+      display: inline-flex;
+      height: 2.2rem;
+      width: 2.2rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 6px 12px rgba(15, 23, 42, 0.08);
     }
     .practice-option {
       transition: all 0.2s ease;
@@ -129,9 +153,10 @@
     <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
       <a href="#hero" class="text-lg font-semibold tracking-wide text-blue-600">教育信息平台</a>
       <div class="flex flex-wrap items-center gap-2 sm:gap-4">
-        <a class="rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-blue-600" href="#policy">政策叙事</a>
-        <a class="rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-blue-600" href="#schools">学校档案</a>
-        <a class="rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-blue-600" href="#vocabulary">词汇播报</a>
+        <a class="rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-blue-600" href="#policy" data-i18n="navPolicy">政策叙事</a>
+        <a class="rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-blue-600" href="#schools" data-i18n="navSchools">学校档案</a>
+        <a class="rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-blue-600" href="#vocabulary" data-i18n="navVocabulary">词汇播报</a>
+        <a id="languageToggle" href="index-en.html" class="rounded-full border border-blue-200 bg-white px-3 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">EN</a>
       </div>
     </div>
   </nav>
@@ -140,12 +165,12 @@
     <section id="hero" class="flex min-h-screen items-center px-4 py-24 sm:px-6 lg:px-8">
       <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
         <div class="reveal">
-          <div class="mb-4 inline-flex items-center rounded-full border border-blue-200 bg-white/70 px-3 py-1 text-sm font-medium text-blue-700 shadow-sm">高级数字展示平台</div>
-          <h1 class="text-4xl font-semibold leading-tight text-slate-900 sm:text-5xl lg:text-6xl">琼乡语研·潮起自贸</h1>
-          <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600">将政策信息、学校调研和语汇学习融合为一场流动的电子宣传册，让内容在浏览中自然展开，呈现出现代政府信息平台的专业感与视觉层级。</p>
+          <div class="mb-4 inline-flex items-center rounded-full border border-blue-200 bg-white/70 px-3 py-1 text-sm font-medium text-blue-700 shadow-sm" data-i18n="heroTag">高级数字展示平台</div>
+          <h1 class="text-4xl font-semibold leading-tight text-slate-900 sm:text-5xl lg:text-6xl" data-i18n="heroTitle">琼乡语研·潮起自贸</h1>
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600" data-i18n="heroDesc">将政策信息、学校调研和语汇学习融合为一场流动的电子宣传册，让内容在浏览中自然展开，呈现出现代政府信息平台的专业感与视觉层级。</p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href="#policy" class="rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700">进入政策叙事</a>
-            <a href="#schools" class="rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-blue-400 hover:text-blue-600">查看学校档案</a>
+            <a href="#policy" class="rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700" data-i18n="heroPrimaryButton">进入政策叙事</a>
+            <a href="#schools" class="rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-blue-400 hover:text-blue-600" data-i18n="heroSecondaryButton">查看学校档案</a>
           </div>
         </div>
         <div class="reveal rounded-[2rem] border border-white/70 bg-white/70 p-6 shadow-soft lg:p-8">
@@ -175,12 +200,12 @@
         <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div class="reveal lg:sticky lg:top-24 lg:h-fit">
             <div class="rounded-[2rem] border border-blue-100 bg-white/80 p-8 shadow-soft">
-              <p class="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600">政策叙事</p>
-              <h2 class="mt-3 text-3xl font-semibold text-slate-900">电子宣传册式政策展示</h2>
-              <p class="mt-4 text-base leading-7 text-slate-600">通过层层递进的卡片布局，让政策内容从“概览”过渡到“详情”，具备强烈的宣传册阅读感与滚动节奏。</p>
+              <p class="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600" data-i18n="policyLabel">政策叙事</p>
+              <h2 class="mt-3 text-3xl font-semibold text-slate-900" data-i18n="policyTitle">电子宣传册式政策展示</h2>
+              <p class="mt-4 text-base leading-7 text-slate-600" data-i18n="policyDescription">通过层层递进的卡片布局，让政策内容从“概览”过渡到“详情”，具备强烈的宣传册阅读感与滚动节奏。</p>
               <div class="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
-                <div class="font-semibold text-slate-800">阅读建议</div>
-                <p class="mt-2">向下滚动时，内容会像翻页一样逐步展开，适合汇报和展示。</p>
+                <div class="font-semibold text-slate-800" data-i18n="policyTipTitle">阅读建议</div>
+                <p class="mt-2" data-i18n="policyTipText">向下滚动时，内容会像翻页一样逐步展开，适合汇报和展示。</p>
               </div>
             </div>
           </div>
@@ -194,9 +219,9 @@
         <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div class="reveal lg:sticky lg:top-24 lg:h-fit">
             <div class="rounded-[2rem] border border-slate-200 bg-slate-900 p-8 text-white shadow-soft">
-              <p class="text-sm font-semibold uppercase tracking-[0.25em] text-blue-300">学校档案</p>
-              <h2 class="mt-3 text-3xl font-semibold">调研学校的需求与困境</h2>
-              <p class="mt-4 text-base leading-7 text-slate-300">每一家学校都被置于专属档案卡片中，形成清晰的调研地图，适合做校际比较和汇总分析。</p>
+              <p class="text-sm font-semibold uppercase tracking-[0.25em] text-blue-300" data-i18n="schoolsLabel">学校档案</p>
+              <h2 class="mt-3 text-3xl font-semibold" data-i18n="schoolsTitle">调研学校的需求与困境</h2>
+              <p class="mt-4 text-base leading-7 text-slate-300" data-i18n="schoolsDescription">每一家学校都被置于专属档案卡片中，形成清晰的调研地图，适合做校际比较和汇总分析。</p>
             </div>
           </div>
           <div id="schoolGrid" class="grid gap-5 md:grid-cols-2"></div>
@@ -208,11 +233,11 @@
       <div class="mx-auto max-w-7xl rounded-[2rem] border border-slate-200 bg-white/80 p-8 shadow-soft sm:p-10">
         <div class="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div class="reveal">
-            <p class="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600">词汇播报</p>
-            <h2 class="mt-2 text-3xl font-semibold text-slate-900">海南自贸港英语情境学习电子手册</h2>
-            <p class="mt-3 max-w-2xl text-base leading-7 text-slate-600">将单词列表改写为一本互动式学习手册，围绕 Welcome to Hainan 场景完成词汇、对话与练习的翻页体验。</p>
+            <p class="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600" data-i18n="vocabLabel">词汇播报</p>
+            <h2 class="mt-2 text-3xl font-semibold text-slate-900" data-i18n="vocabTitle">海南自贸港英语情境学习电子手册</h2>
+            <p class="mt-3 max-w-2xl text-base leading-7 text-slate-600" data-i18n="vocabDescription">将单词列表改写为一本互动式学习手册，围绕 Welcome to Hainan 场景完成词汇、对话与练习的翻页体验。</p>
           </div>
-          <div class="reveal rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-700">支持浏览器原生语音朗读</div>
+          <div class="reveal rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-700" data-i18n="vocabStatus">支持浏览器原生语音朗读</div>
         </div>
         <div id="vocabList" class="space-y-3"></div>
       </div>
