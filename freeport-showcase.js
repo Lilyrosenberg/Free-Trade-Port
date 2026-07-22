@@ -161,6 +161,24 @@ const scenarioInfo = {
   background: '游客来到海南当地商店，与当地居民交流，并购买海南特色产品。'
 };
 
+const challengeOptions = [
+  {
+    label: 'coconut',
+    sentence: 'This is a coconut from my hometown.',
+    translated: '这是我家乡的椰子。'
+  },
+  {
+    label: 'tea',
+    sentence: 'This is local tea.',
+    translated: '这是当地茶叶。'
+  },
+  {
+    label: 'handicraft',
+    sentence: 'This is a traditional handicraft.',
+    translated: '这是传统手工艺品。'
+  }
+];
+
 const i18nMap = {
   zh: {
     navPolicy: '政策叙事',
@@ -189,7 +207,11 @@ const i18nMap = {
     cardTitle: '词汇卡册',
     cardSubtitle: '每个关键词都采用独立卡片，便于学习与回看',
     dialogueTitle: '对话展示',
-    dialogueSubtitle: '角色A与角色B的情境对话'
+    dialogueSubtitle: '角色A与角色B的情境对话',
+    practiceTitle: '单词替换练习',
+    practiceSubtitle: '选择并朗读对应单词，强化图片化记忆',
+    practiceWordLabel: 'word',
+    practiceCurrentLabel: 'current example'
   },
   en: {
     navPolicy: 'Policy Narrative',
@@ -218,12 +240,17 @@ const i18nMap = {
     cardTitle: 'Vocabulary Cards',
     cardSubtitle: 'Each keyword is presented as an independent card for easy review and study',
     dialogueTitle: 'Dialogue Display',
-    dialogueSubtitle: 'A situational dialogue between Role A and Role B'
+    dialogueSubtitle: 'A situational dialogue between Role A and Role B',
+    practiceTitle: 'Word Replacement Practice',
+    practiceSubtitle: 'Choose and pronounce the corresponding word to strengthen visual memorization',
+    practiceWordLabel: 'word',
+    practiceCurrentLabel: 'current example'
   }
 };
 
 let currentBookPage = 0;
 let currentLanguage = document.documentElement.dataset.language || 'zh';
+let selectedChallenge = challengeOptions[0];
 
 function renderPolicies() {
   const container = document.getElementById('policyList');
@@ -297,24 +324,59 @@ function getBookPageMarkup(pageIndex) {
     `;
   }
 
+  if (pageIndex === 1) {
+    return `
+      <div class="book-page">
+        <div class="mb-4">
+          <h3 class="text-xl font-semibold text-slate-900">${text.dialogueTitle}</h3>
+          <p class="mt-1 text-sm text-slate-500">${text.dialogueSubtitle}</p>
+        </div>
+        <div class="space-y-4">
+          ${dialogueData.map(item => {
+            const words = item.english.split(/(\s+)/).filter(Boolean).map(token => {
+              const isSpace = /^\s+$/.test(token);
+              if (isSpace) {
+                return token;
+              }
+              return `<span class="dialogue-word cursor-pointer rounded-md px-1 py-0.5 transition hover:bg-white/70 hover:text-blue-700" data-word="${token}">${token}</span>`;
+            }).join('');
+
+            return `
+              <div class="dialogue-row ${item.role === 'A' ? 'justify-start' : 'justify-end'}">
+                ${item.role === 'A' ? '<div class="dialogue-avatar bg-sky-200 text-sky-800">A</div>' : ''}
+                <div class="dialogue-bubble ${item.role === 'A' ? 'bg-sky-100 text-sky-900' : 'role-b bg-emerald-100 text-emerald-900'}" data-full-sentence="${item.english}">
+                  <div class="mb-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em]">${item.role}</div>
+                  <div class="font-semibold leading-7">${words}</div>
+                  <div class="mt-1 text-sm opacity-80">${item.chinese}</div>
+                </div>
+                ${item.role === 'B' ? '<div class="dialogue-avatar bg-emerald-200 text-emerald-800">B</div>' : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
   return `
     <div class="book-page">
       <div class="mb-4">
-        <h3 class="text-xl font-semibold text-slate-900">${text.dialogueTitle}</h3>
-        <p class="mt-1 text-sm text-slate-500">${text.dialogueSubtitle}</p>
+        <h3 class="text-xl font-semibold text-slate-900">${text.practiceTitle}</h3>
+        <p class="mt-1 text-sm text-slate-500">${text.practiceSubtitle}</p>
       </div>
-      <div class="space-y-4">
-        ${dialogueData.map(item => `
-          <div class="dialogue-row ${item.role === 'A' ? 'justify-start' : 'justify-end'}">
-            ${item.role === 'A' ? '<div class="dialogue-avatar bg-sky-200 text-sky-800">A</div>' : ''}
-            <div class="dialogue-bubble ${item.role === 'A' ? 'bg-sky-100 text-sky-900' : 'role-b bg-emerald-100 text-emerald-900'}">
-              <div class="mb-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em]">${item.role}</div>
-              <div class="font-semibold">${item.english}</div>
-              <div class="mt-1 text-sm opacity-80">${item.chinese}</div>
-            </div>
-            ${item.role === 'B' ? '<div class="dialogue-avatar bg-emerald-200 text-emerald-800">B</div>' : ''}
-          </div>
+      <div class="grid gap-4 md:grid-cols-3">
+        ${challengeOptions.map(option => `
+          <button type="button" class="practice-option rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm ${selectedChallenge.label === option.label ? 'ring-2 ring-blue-300' : ''}" data-utterance="${option.label}">
+            <div class="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">${text.practiceWordLabel}</div>
+            <div class="mt-2 text-lg font-semibold text-slate-900">${option.label}</div>
+            <div class="mt-2 text-sm text-slate-600">${option.translated}</div>
+          </button>
         `).join('')}
+      </div>
+      <div class="mt-5 rounded-2xl border border-blue-100 bg-sky-50 p-4">
+        <div class="text-xs font-semibold uppercase tracking-[0.24em] text-sky-700">${text.practiceCurrentLabel}</div>
+        <div class="mt-2 text-lg font-semibold text-slate-900">${selectedChallenge.sentence}</div>
+        <div class="mt-2 text-sm text-slate-600">${selectedChallenge.translated}</div>
       </div>
     </div>
   `;
@@ -329,7 +391,7 @@ function renderVocabulary() {
       <div class="mb-4 flex items-center justify-between gap-3">
         <div>
           <div class="text-sm font-semibold uppercase tracking-[0.22em] text-blue-600">${scenarioInfo.title}</div>
-          <div class="text-sm text-slate-500">${text.bookTitle} 01 / 02</div>
+          <div class="text-sm text-slate-500">${text.bookTitle} 01 / 03</div>
         </div>
         <div class="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-sky-700">${currentLanguage === 'zh' ? '翻页阅读' : 'Page Turn Reading'}</div>
       </div>
@@ -338,7 +400,7 @@ function renderVocabulary() {
       </div>
       <div class="mt-4 flex items-center justify-between gap-3">
         <button id="prevBookButton" class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-blue-300 hover:text-blue-600" type="button">${text.pagePrev}</button>
-        <div id="bookPageCounter" class="rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700">01 / 02</div>
+        <div id="bookPageCounter" class="rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700">01 / 03</div>
         <button id="nextBookButton" class="rounded-full bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700" type="button">${text.pageNext}</button>
       </div>
     </div>
@@ -351,11 +413,35 @@ function renderVocabulary() {
 
   function updateBookView() {
     bookViewport.innerHTML = getBookPageMarkup(currentBookPage);
-    pageCounter.textContent = `${String(currentBookPage + 1).padStart(2, '0')} / 02`;
+    pageCounter.textContent = `${String(currentBookPage + 1).padStart(2, '0')} / 03`;
 
     bookViewport.querySelectorAll('[data-utterance]').forEach(button => {
+      button.addEventListener('click', (event) => {
+        event.stopPropagation();
+        speakWord(button.getAttribute('data-utterance'), button);
+      });
+    });
+
+    bookViewport.querySelectorAll('.dialogue-word').forEach(word => {
+      word.addEventListener('click', (event) => {
+        event.stopPropagation();
+        speakWord(word.getAttribute('data-word'), word);
+      });
+    });
+
+    bookViewport.querySelectorAll('.dialogue-bubble').forEach(bubble => {
+      bubble.addEventListener('click', (event) => {
+        if (event.target.closest('.dialogue-word')) {
+          return;
+        }
+        speakWord(bubble.getAttribute('data-full-sentence'), bubble);
+      });
+    });
+
+    bookViewport.querySelectorAll('.practice-option').forEach(button => {
       button.addEventListener('click', () => {
-        speakWord(button.getAttribute('data-utterance'));
+        selectedChallenge = challengeOptions.find(item => item.label === button.getAttribute('data-utterance')) || challengeOptions[0];
+        updateBookView();
       });
     });
   }
@@ -366,22 +452,31 @@ function renderVocabulary() {
   });
 
   nextButton.addEventListener('click', () => {
-    currentBookPage = Math.min(currentBookPage + 1, 1);
+    currentBookPage = Math.min(currentBookPage + 1, 2);
     updateBookView();
   });
 
   updateBookView();
 }
 
-function speakWord(word) {
+function speakWord(word, targetElement = null) {
   if (!('speechSynthesis' in window)) {
     alert(currentLanguage === 'zh' ? '当前浏览器不支持 Web Speech API。' : 'The current browser does not support the Web Speech API.');
     return;
   }
+
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(word);
   utterance.lang = 'en-US';
-  utterance.rate = 0.95;
+  utterance.rate = 0.92;
+
+  if (targetElement) {
+    targetElement.classList.add('is-playing');
+    utterance.onend = () => {
+      targetElement.classList.remove('is-playing');
+    };
+  }
+
   window.speechSynthesis.speak(utterance);
 }
 
