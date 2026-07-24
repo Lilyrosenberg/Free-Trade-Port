@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>教育信息平台 </title>
+  <title>琼乡语研·潮起自贸 </title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -77,33 +77,97 @@
       pointer-events: none;
       user-select: none;
       opacity: 1;
-      animation: none !important;
-      transform: none !important;
-      will-change: auto;
+      will-change: transform, opacity;
     }
+    .hero-sea,
+    .hero-island,
+    .hero-tree,
+    .hero-ship,
+    .hero-cloud,
+    .hero-sun,
+    .hero-plane,
+    .hero-hello,
+    .hero-welcome {
+      opacity: 0;
+      transform-origin: center center;
+    }
+    .hero-sea {
+      transform: translateY(18px) scale(0.98);
+      animation: introRise 0.9s ease-out forwards 0.2s;
+    }
+    .hero-island {
+      transform: translateY(28px) scale(0.98);
+      animation: introRise 0.85s ease-out forwards 0.4s;
+    }
+    .hero-tree {
+      transform: translateY(32px) scale(0.98);
+      animation: introRise 0.85s ease-out forwards 0.55s;
+    }
+    .hero-ship {
+      transform: translateX(76px) scale(0.94);
+      animation: introSlideRight 0.9s ease-out forwards 0.7s;
+    }
+    .hero-cloud {
+      transform: translateY(-14px) scale(0.96);
+      animation: introFade 0.8s ease-out forwards 0.95s;
+    }
+    .hero-cloud.hero-cloud-2 {
+      animation-delay: 1s;
+    }
+    .hero-sun {
+      transform: scale(0.72);
+      animation: introScale 1s ease-out forwards 1.05s;
+    }
+    .hero-plane {
+  transform: translateY(24px) scale(0.96) rotate(-5deg);
+  animation: introSlideRight  0.9s ease-out forwards 1.15s;
+}
+    .hero-hello {
+      transform: translateX(-52px) scale(0.96);
+      animation: introSlideLeft 0.8s ease-out forwards 1.3s;
+    }
+    .hero-welcome {
+      transform: translateY(28px) scale(0.96);
+      animation: introRise 0.78s ease-out forwards 1.35s;
+    }
+    @keyframes introRise {
+      from { opacity: 0; transform: translateY(24px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes introSlideRight {
+      from { opacity: 0; transform: translateX(96px) scale(0.94); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes introSlideLeft {
+      from { opacity: 0; transform: translateX(-76px) scale(0.96); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes introFade {
+      from { opacity: 0; transform: translateY(-12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes introScale {
+      from { opacity: 0; transform: scale(0.72); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    
   /* 太阳 */
 .hero-sun {
     position:absolute;
-    top:8%;
-    right:2%;
-    width:940px;
+    top:4.48px;
+    right:560px;
+    width:1340px;
 }
 
 
 /* 云朵 */
 .hero-cloud {
     position:absolute;
-    width:850px;
+    width:1050px;
 }
 
 
-/* 飞机 */
-.hero-plane {
-    position:absolute;
-    top:10%;
-    left:5%;
-    width:860px;
-}
+
 
 
 /* 海浪 */
@@ -111,52 +175,59 @@
     position:absolute;
     left:0;
     bottom:0;
-    width:100%;
+    width:1306px;
 }
 
 
 /* 小岛 */
 .hero-island {
     position:absolute;
-    left:12%;
-    bottom:17%;
-    width:930px;
+    left:90.44px;
+    bottom:206.02px;
+    width:1339.2px;
 }
 
 
 /* 椰子树 */
 .hero-tree {
     position:absolute;
-    left:15%;
-    bottom:21%;
-    width:860px;
+    left:-29px;
+    bottom:123.26px;
+    width:1548px;
 }
 
 
 /* 船 */
 .hero-ship {
     position:absolute;
-    right:0%;
-    bottom:0%;
-    width:1220px;
+    right:650px;
+    bottom:0px;
+    width:1200px;
 }
 
 
 /* HELLO气泡 */
 .hero-hello {
     position:absolute;
-    left:8%;
-    top:10%;
-    width:800px;
+    left:100.9px;
+    bottom:90.6px;
+    width:1200px;
 }
 
+/* 飞机 */
+.hero-plane {
+    position:absolute;
+    top:40.6px;
+    left:0.6px;
+    width:1460px;
+}
 
 /* 欢迎来到海南气泡 */
 .hero-welcome {
     position:absolute;
-    right:18%;
-    top:5%;
-    width:850px;
+    right:1102.16px;
+    top:315.3px;
+    width:1500px;
 }
     .hero-copy {
       position: absolute;
@@ -188,12 +259,17 @@
       font-size: clamp(0.98rem, 1.8vw, 1.08rem);
       line-height: 1.8;
     }
-    @media (max-width: 768px) {
-      .hero-stage { min-height: 78vh; }
+  @media  screen and (max-width: 1920px) {
+      .hero-stage {
+    position:relative;
+    width:1920px;
+    height:1080px;
+    overflow:hidden;
+     transform-origin:center center;
+      transform:scale(calc(100vw / 1920));
+
+}
       .hero-copy { right: 1rem; left: 1rem; max-width: none; }
-      .hero-hello { left: 6%; top: 42%; }
-      .hero-welcome { left: 22%; top: 50%; }
-      .hero-tree { right: 10%; }
     }
     .parallax-layer {
       will-change: transform;
@@ -318,9 +394,9 @@
 
   <nav class="fixed inset-x-0 top-0 z-50 border-b border-white/60 bg-white/70 backdrop-blur-xl">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-      <a href="#hero" class="text-lg font-semibold tracking-wide text-blue-600">教育信息平台</a>
+      <a href="#hero" class="text-lg font-semibold tracking-wide text-blue-600">琼乡语研·潮起自贸</a>
       <div class="flex flex-wrap items-center gap-2 sm:gap-4">
-        <a class="rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-blue-600" href="#policy" data-i18n="navPolicy">政策叙事</a>
+        <a class="rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-blue-600" href="#policy" data-i18n="navPolicy">自贸政策</a>
         <a class="rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-blue-600" href="#schools" data-i18n="navSchools">学校档案</a>
         <a class="rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-blue-600" href="#vocabulary" data-i18n="navVocabulary">词汇播报</a>
         <a id="languageToggle" href="index-en.html" class="rounded-full border border-blue-200 bg-white px-3 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">EN</a>
@@ -353,7 +429,7 @@
         <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div class="reveal lg:sticky lg:top-24 lg:h-fit">
             <div class="rounded-[2rem] border border-blue-100 bg-white/80 p-8 shadow-soft">
-              <p class="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600" data-i18n="policyLabel">政策叙事</p>
+              <p class="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600" data-i18n="policyLabel">自贸政策</p>
               <h2 class="mt-3 text-3xl font-semibold text-slate-900" data-i18n="policyTitle">电子宣传册式政策展示</h2>
               <p class="mt-4 text-base leading-7 text-slate-600" data-i18n="policyDescription">通过层层递进的卡片布局，让政策内容从“概览”过渡到“详情”，具备强烈的宣传册阅读感与滚动节奏。</p>
               <div class="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
@@ -388,7 +464,7 @@
           <div class="reveal">
             <p class="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600" data-i18n="vocabLabel">词汇播报</p>
             <h2 class="mt-2 text-3xl font-semibold text-slate-900" data-i18n="vocabTitle">海南自贸港英语情境学习电子手册</h2>
-            <p class="mt-3 max-w-2xl text-base leading-7 text-slate-600" data-i18n="vocabDescription">将单词列表改写为一本互动式学习手册，围绕 Welcome to Hainan 场景完成词汇、对话与练习的翻页体验。</p>
+            <p class="mt-3 max-w-2xl text-base leading-7 text-slate-600" data-i18n="vocabDescription">围绕 Welcome to Hainan 场景完成词汇、对话与练习的翻页体验。</p>
           </div>
           <div class="reveal rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-700" data-i18n="vocabStatus">支持浏览器原生语音朗读</div>
         </div>
