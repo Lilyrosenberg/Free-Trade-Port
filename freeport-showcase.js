@@ -1,36 +1,36 @@
 const policyData = {
   zh: [
     {
-      title: '政策一：创新服务支持',
-      summary: '围绕自贸港建设，提供企业创新服务与跨境合作支持，推动产业升级。',
-      link: 'https://example.com/policy-1'
+      title: '政策一：创新智慧教育',
+      summary: '海南教育系统紧扣教育强省建设目标，为自贸港建设筑牢教育根基、提供人才支持，彰显了海南教育高质量发展的强进动力。',
+      link: 'https://edu.hainan.gov.cn/edu/zwdt/202604/16e9fcfe3ce34fc7862973e5cfbf3a60.shtml'
     },
     {
       title: '政策二：人才引进扶持',
-      summary: '着重引进高层次人才和科研团队，优化区域创新生态环境。',
-      link: 'https://example.com/policy-2'
+      summary: '2025年海南省“四方之才”汇聚计划领军人才、团队人才、国际人才引进项目申报评审工作，围绕海南自贸港建设实际需要，聚焦四大主导产业和“五向图强。”',
+      link: 'https://www.hnftp.gov.cn/xwzx/ywsd/202509/t20250918_3933292.html'
     },
     {
-      title: '政策三：国际合作平台',
-      summary: '加强与海外高校和机构的合作，打造开放共享的国际交流平台。',
-      link: 'https://example.com/policy-3'
+      title: '政策三：国际合作方案',
+      summary: '《三年行动方案》从7方面谋划了30条重点举措，全链条全环节全过程提升涉外服务管理水平。',
+      link: 'https://dofcom.hainan.gov.cn/dofcom/yshj/202607/b47539fae99b4249866bcb9a406f5bae.shtml'
     }
   ],
   en: [
     {
-      title: 'Policy I: Innovation Service Support',
-      summary: 'Centered on the construction of the free trade port, it provides enterprise innovation services and cross-border cooperation support to promote industrial upgrading.',
-      link: 'https://example.com/policy-1'
+      title: 'Policy I: Innovative Smart Education',
+      summary: 'Hainan\'s education system aligns with the goal of building a strong educational province, laying a solid foundation for the free trade port development and providing talent support, demonstrating the strong driving force of Hainan\'s high-quality education development.',
+      link: 'https://edu.hainan.gov.cn/edu/zwdt/202604/16e9fcfe3ce34fc7862973e5cfbf3a60.shtml'
     },
     {
       title: 'Policy II: Talent Attraction Support',
-      summary: 'Focuses on introducing high-level talent and research teams to optimize the regional innovation ecosystem.',
-      link: 'https://example.com/policy-2'
+      summary: 'In 2025, Hainan Province\'s "Four Directions Talent" gathering plan will focus on the introduction of leading talents, team talents, and international talents, with project application and review work centered around the actual needs of the Hainan Free Trade Port construction, focusing on four major leading industries and "Five Directions for Strengthening."',
+      link: 'https://www.hnftp.gov.cn/xwzx/ywsd/202509/t20250918_3933292.html'
     },
     {
-      title: 'Policy III: International Cooperation Platform',
-      summary: 'Strengthens collaboration with overseas universities and institutions to build an open and shared international exchange platform.',
-      link: 'https://example.com/policy-3'
+      title: 'Policy III: International Cooperation Initiative',
+      summary: 'The "Three-Year Action Plan" outlines 30 key initiatives across 7 aspects, comprehensively enhancing the level of foreign-related services.',
+      link: 'https://dofcom.hainan.gov.cn/dofcom/yshj/202607/b47539fae99b4249866bcb9a406f5bae.shtml'
     }
   ]
 };
@@ -38,66 +38,66 @@ const policyData = {
 const schoolData = {
   zh: [
     {
-      name: '某大学',
-      demand: '希望了解自贸港政策对跨境课程的支持方式。',
-      difficulty: '缺少对政策落地细节的系统梳理。'
+      name: '屯昌藤寨中心小学',
+      demand: '调研中',
+      difficulty: '调研中'
     },
     {
-      name: '某职业院校',
-      demand: '希望获得实习与产业对接机会。',
-      difficulty: '对校企合作资源整合能力不足。'
+      name: '新兴中心小学',
+      demand: '调研中',
+      difficulty: '调研中'
     },
     {
-      name: '某研究型院校',
-      demand: '希望推进国际合作项目与联合培养。',
-      difficulty: '在项目申报和跨境沟通上存在挑战。'
+      name: '榕仔中心小学',
+      demand: '调研中',
+      difficulty: '调研中'
     },
     {
-      name: '某师范类院校',
-      demand: '希望探索中文与国际传播课程合作。',
-      difficulty: '缺少成熟的外语教学资源支持。'
+      name: '琼中乌石小学',
+      demand: '调研中',
+      difficulty: '调研中'
     },
     {
-      name: '某医学院校',
-      demand: '希望了解自贸港对医疗创新和国际交流的扶持。',
-      difficulty: '政策理解偏窄，缺少案例支撑。'
+      name: '中平小学',
+      demand: '调研中',
+      difficulty: '调研中'
     },
     {
-      name: '某综合性大学',
-      demand: '希望搭建跨境科研合作与人才培养项目。',
-      difficulty: '项目管理和推进机制尚不完善。'
+      name: '备用模块',
+      demand: '策划中',
+      difficulty: '策划中'
     }
   ],
   en: [
     {
-      name: 'A Certain University',
-      demand: 'Wants to understand how free trade port policies support cross-border curriculum development.',
-      difficulty: 'Lacks a systematic summary of policy implementation details.'
+      name: 'Tunchang Tengzhai Central Elementary School',
+      demand: 'Currently conducting research',
+      difficulty: 'Currently conducting research'
     },
     {
-      name: 'A Vocational College',
-      demand: 'Wants to gain internship and industry-connection opportunities.',
-      difficulty: 'Insufficient ability to integrate school-enterprise cooperation resources.'
+      name: 'Xinxing Central Elementary School',
+      demand: 'Currently conducting research',
+      difficulty: 'Currently conducting research'
     },
     {
-      name: 'A Research University',
-      demand: 'Wants to advance international cooperation projects and joint training.',
-      difficulty: 'Faces challenges in project application and cross-border communication.'
+      name: 'Rongzi Central Elementary School',
+      demand: 'Currently conducting research',
+      difficulty: 'Currently conducting research'
     },
     {
-      name: 'A Teacher Training College',
-      demand: 'Wants to explore Chinese and international communication course collaboration.',
-      difficulty: 'Lacks mature foreign language teaching resources.'
+      name: 'Qiongzhong Wushi Elementary School',
+      demand: 'Currently conducting research',
+      difficulty: 'Currently conducting research'
     },
     {
-      name: 'A Medical College',
-      demand: 'Wants to understand support for medical innovation and international exchange in the free trade port.',
-      difficulty: 'Policy understanding is narrow and lacks case support.'
+      name: 'Zhongping Elementary School',
+      demand: 'Currently conducting research',
+      difficulty: 'Currently conducting research'
     },
     {
-      name: 'A Comprehensive University',
-      demand: 'Wants to build cross-border scientific research cooperation and talent cultivation projects.',
-      difficulty: 'Project management and promotion mechanisms are still under development.'
+      name: 'Spare Module',
+      demand: 'In the planning stages',
+      difficulty: 'In the planning stages'
     }
   ]
 };
