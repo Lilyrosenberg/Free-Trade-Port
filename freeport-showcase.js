@@ -531,3 +531,27 @@ window.addEventListener('DOMContentLoaded', () => {
   initReveal();
   initParallax();
 });
+
+const observer = new IntersectionObserver((entries)=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            entry.target.classList.add("visible");
+
+        }
+
+    });
+
+},{
+
+    threshold:0.2
+
+});
+
+
+document.querySelectorAll(
+".showcase-title, .showcase-desc,.route-track, .route-card"
+)
+.forEach(el=>observer.observe(el));

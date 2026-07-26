@@ -229,6 +229,128 @@
     top:315.3px;
     width:1500px;
 }
+    .intro-showcase {
+      background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(232, 243, 255, 0.84));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .showcase-title {
+  opacity:0;
+  transform:translateY(18px);
+}
+    .showcase-title.visible {
+  animation:fadeUp 0.8s ease-out forwards;
+}
+    .showcase-desc {
+ opacity:0;
+ transform:translateY(16px);
+}
+     .showcase-desc.visible {
+ animation:fadeUp 0.8s ease-out forwards;
+}
+    .route-track {
+      position: relative;
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .route-track{
+opacity:0;
+}
+.route-track.visible{
+animation:fadeLine 1s forwards;
+}
+    .route-track::before {
+      content: "";
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      top: 50%;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.45), rgba(59, 130, 246, 0.15));
+      transform: scaleX(0);
+      transform-origin: left center;
+      opacity: 0;
+      animation: lineGrow 0.8s ease-out forwards 0.4s;
+      z-index: 0;
+    }
+    .route-card {
+      position: relative;
+      z-index: 1;
+      border-radius: 1.3rem;
+      border: 1px solid rgba(191, 219, 254, 0.75);
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      padding: 1.2rem;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .route-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+    .route-card {
+ opacity:0;
+ transform:translateY(50px) ;
+}
+     .route-card.visible {
+ animation:floatIn 1.2s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+.route-card:nth-child(1).visible {
+    animation-delay:0s;
+}
+.route-card:nth-child(2).visible {
+    animation-delay:0.35s;
+}
+.route-card:nth-child(3).visible {
+    animation-delay:0.7s;
+}
+  
+    .route-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.8rem;
+      height: 2.8rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(219, 234, 254, 0.95), rgba(239, 246, 255, 0.95));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+@keyframes floatIn {
+    0% {
+        opacity:0;
+        transform:
+        translateY(50px);
+    }
+    100% {
+        opacity:1;
+        transform:
+        translateY(0);
+    }
+}
+@keyframes fadeLine{
+from{
+opacity:0;
+transform:scaleX(0);
+}
+to{
+opacity:1;
+transform:scaleX(1);
+}
+}
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes lineGrow {
+      from { opacity: 0; transform: scaleX(0); }
+      to { opacity: 1; transform: scaleX(1); }
+    }
     .hero-copy {
       position: absolute;
       left: clamp(1rem, 4vw, 2.5rem);
@@ -419,6 +541,35 @@
             <img class="hero-asset hero-ship" src="./pictures/ship.png" alt="ship" onerror="this.style.display='none'" />
             <img class="hero-asset hero-hello" src="./pictures/hello.png" alt="hello" onerror="this.style.display='none'" />
             <img class="hero-asset hero-welcome" src="./pictures/welcome.png" alt="welcome" onerror="this.style.display='none'" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="intro-showcase" class="px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="intro-showcase rounded-[2rem] border border-blue-100 p-8 shadow-soft sm:p-10">
+          <div class="max-w-3xl">
+            <h3 class="showcase-title mt-3 text-3xl font-semibold text-slate-900">海南自贸港是什么？</h3>
+            <p class="showcase-desc mt-4 text-base leading-7 text-slate-600">海南自贸港是海南面向世界开放合作的一扇大门，来自不同地方的人、商品、服务可以在这里更方便地交流。</p>
+          </div>
+
+          <div class="route-track">
+            <div class="route-card route-card-1">
+              <div class="route-icon">🌍</div>
+              <h4 class="text-lg font-semibold text-slate-900">更多世界朋友</h4>
+              <p class="mt-2 text-sm leading-6 text-slate-600">游客、老师和企业来到海南，大家需要友好交流。</p>
+            </div>
+            <div class="route-card route-card-2">
+              <div class="route-icon">🥥</div>
+              <h4 class="text-lg font-semibold text-slate-900">更多海南好物</h4>
+              <p class="mt-2 text-sm leading-6 text-slate-600">椰子、茶叶、手工艺品，可以被更多人认识。</p>
+            </div>
+            <div class="route-card route-card-3">
+              <div class="route-icon">🚀</div>
+              <h4 class="text-lg font-semibold text-slate-900">更多成长机会</h4>
+              <p class="mt-2 text-sm leading-6 text-slate-600">旅游、服务、科技和贸易，都需要会沟通的人。</p>
+            </div>
           </div>
         </div>
       </div>

@@ -229,6 +229,106 @@
     width:1500px;
 }
 
+    .intro-showcase {
+      background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(232, 243, 255, 0.84));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .showcase-title {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    .showcase-title.visible {
+      animation: fadeUp 0.8s ease-out forwards;
+    }
+    .showcase-desc {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    .showcase-desc.visible {
+      animation: fadeUp 0.8s ease-out forwards;
+    }
+    .route-track {
+      position: relative;
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      opacity: 0;
+    }
+    .route-track.visible {
+      animation: fadeLine 1s forwards;
+    }
+    .route-track::before {
+      content: "";
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      top: 50%;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.45), rgba(59, 130, 246, 0.15));
+      transform: scaleX(0);
+      transform-origin: left center;
+      opacity: 0;
+      animation: lineGrow 0.8s ease-out forwards 0.4s;
+      z-index: 0;
+    }
+    .route-card {
+      position: relative;
+      z-index: 1;
+      border-radius: 1.3rem;
+      border: 1px solid rgba(191, 219, 254, 0.75);
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      padding: 1.2rem;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .route-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+    .route-card.visible {
+      animation: floatIn 1.2s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+    .route-card:nth-child(1).visible {
+      animation-delay: 0s;
+    }
+    .route-card:nth-child(2).visible {
+      animation-delay: 0.35s;
+    }
+    .route-card:nth-child(3).visible {
+      animation-delay: 0.7s;
+    }
+    .route-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.8rem;
+      height: 2.8rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(219, 234, 254, 0.95), rgba(239, 246, 255, 0.95));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+    @keyframes floatIn {
+      0% { opacity: 0; transform: translateY(50px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeLine {
+      from { opacity: 0; transform: scaleX(0); }
+      to { opacity: 1; transform: scaleX(1); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes lineGrow {
+      from { opacity: 0; transform: scaleX(0); }
+      to { opacity: 1; transform: scaleX(1); }
+    }
     .hero-copy {
       position: absolute;
       left: clamp(1rem, 4vw, 2.5rem);
@@ -420,6 +520,35 @@
             <img class="hero-asset hero-ship" src="./pictures/ship.png" alt="ship" onerror="this.style.display='none'" />
             <img class="hero-asset hero-hello" src="./pictures/hello.png" alt="hello" onerror="this.style.display='none'" />
             <img class="hero-asset hero-welcome" src="./pictures/welcome.png" alt="welcome" onerror="this.style.display='none'" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="intro-showcase" class="px-4 py-16 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="intro-showcase rounded-[2rem] border border-blue-100 p-8 shadow-soft sm:p-10">
+          <div class="max-w-3xl">
+            <h3 class="showcase-title mt-3 text-3xl font-semibold text-slate-900">What is the Hainan Free Trade Port?</h3>
+            <p class="showcase-desc mt-4 text-base leading-7 text-slate-600">The Hainan Free Trade Port is a gateway for Hainan to open up to the world. People, goods, and services from different places can connect and exchange here more easily.</p>
+          </div>
+
+          <div class="route-track">
+            <div class="route-card">
+              <div class="route-icon">🌍</div>
+              <h4 class="text-lg font-semibold text-slate-900">More Friends from Around the World</h4>
+              <p class="mt-2 text-sm leading-6 text-slate-600">Visitors, teachers, and companies come to Hainan, and everyone needs to communicate in a friendly way.</p>
+            </div>
+            <div class="route-card">
+              <div class="route-icon">🥥</div>
+              <h4 class="text-lg font-semibold text-slate-900">More Great Products from Hainan</h4>
+              <p class="mt-2 text-sm leading-6 text-slate-600">Coconuts, tea, and handicrafts can be discovered by more people.</p>
+            </div>
+            <div class="route-card">
+              <div class="route-icon">🚀</div>
+              <h4 class="text-lg font-semibold text-slate-900">More Growth Opportunities</h4>
+              <p class="mt-2 text-sm leading-6 text-slate-600">Tourism, services, technology, and trade all need people who can communicate well.</p>
+            </div>
           </div>
         </div>
       </div>
