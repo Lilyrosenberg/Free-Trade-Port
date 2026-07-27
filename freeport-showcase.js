@@ -414,7 +414,10 @@ function renderVocabulary() {
   function updateBookView() {
     bookViewport.innerHTML = getBookPageMarkup(currentBookPage);
     pageCounter.textContent = `${String(currentBookPage + 1).padStart(2, '0')} / 03`;
-
+    prevButton.style.visibility =
+    currentBookPage === 0 ? 'hidden' : 'visible';
+   nextButton.style.visibility =
+    currentBookPage === 2 ? 'hidden' : 'visible';
     bookViewport.querySelectorAll('[data-utterance]').forEach(button => {
       button.addEventListener('click', (event) => {
         event.stopPropagation();
@@ -552,6 +555,6 @@ const observer = new IntersectionObserver((entries)=>{
 
 
 document.querySelectorAll(
-".showcase-title, .showcase-desc,.route-track, .route-card"
+".showcase-title, .showcase-desc,.route-track, .route-card,.main-section"
 )
 .forEach(el=>observer.observe(el));
