@@ -1,0 +1,21 @@
+{
+  "name": "free-port",
+  "version": "1.0.0",
+  "description": "作用于学校社会实践成果的展示型网页项目。",
+  "main": "freeport-showcase.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lilyrosenberg/Free-Trade-Port.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Lilyrosenberg/Free-Trade-Port/issues"
+  },
+  "homepage": "https://github.com/Lilyrosenberg/Free-Trade-Port#readme"
+}

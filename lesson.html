@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-language="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英语情境学习 · 海南自贸港</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#1a73e8', dark: '#135bb4', light: '#e8f1ff' }
+          },
+          boxShadow: { soft: '0 20px 60px rgba(15, 23, 42, 0.16)' }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+      background: linear-gradient(135deg, #f8fbff 0%, #eef5ff 45%, #f7fbff 100%);
+    }
+    .lesson-page { overflow-x: hidden; }
+    .lesson-background { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .lesson-background-layer { will-change: transform; }
+    .lesson-hero {
+      position: relative;
+      min-height: 72vh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 14%, rgba(255, 248, 210, 0.5), transparent 18%),
+        linear-gradient(180deg, #dff1ff 0%, #edf8ff 48%, #f7fbff 100%);
+    }
+    .lesson-hero::before {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(1px);
+      opacity: 0.24;
+      animation: lessonDrift 12s ease-in-out infinite alternate;
+    }
+    .lesson-hero::before { width: 22rem; height: 22rem; left: -7rem; bottom: -9rem; background: rgba(56, 189, 248, 0.3); }
+    .lesson-hero::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 30%;
+      background: linear-gradient(180deg, transparent 0%, rgba(247, 251, 255, 0.72) 72%, #f7fbff 100%);
+      pointer-events: none;
+    }
+    .lesson-hero-content { position: relative; z-index: 1; max-width: 80rem; margin: 0 auto; padding: 7rem 1.5rem 5rem; }
+    .lesson-back { display: inline-flex; color: #2563eb; font-weight: 600; transition: transform 0.2s ease; }
+    .lesson-back:hover { transform: translateX(-4px); }
+    .lesson-hero-emoji { margin-top: 4rem; color: #2563eb; font-size: clamp(2rem, 5vw, 4rem); letter-spacing: 0.2em; }
+    .lesson-kicker { color: #2563eb; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+    .lesson-hero h1 { max-width: 52rem; margin-top: 1.25rem; color: #0f172a; font-size: clamp(2.4rem, 6vw, 5.5rem); font-weight: 700; line-height: 1.02; }
+    .lesson-subtitle { max-width: 42rem; margin-top: 1.25rem; color: #334155; font-size: 1.2rem; line-height: 1.7; }
+    .lesson-description { max-width: 44rem; margin-top: 1rem; color: #475569; font-size: 1rem; line-height: 1.8; }
+    .lesson-section { max-width: 80rem; margin: 0 auto; padding: 6rem 1.5rem; }
+    .lesson-section-heading { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 2rem; }
+    .lesson-section-heading h2 { margin-top: 0.35rem; color: #0f172a; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; }
+    .lesson-section-heading p:last-child { margin-top: 0.55rem; color: #64748b; line-height: 1.7; }
+    .lesson-index { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; flex: 0 0 auto; border-radius: 999px; background: #dbeafe; color: #1d4ed8; font-size: 0.78rem; font-weight: 700; }
+    .lesson-vocabulary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+    .lesson-vocab-card, .lesson-practice-card, .lesson-line { border: 1px solid rgba(191, 219, 254, 0.72); border-radius: 1.5rem; background: rgba(255,255,255,0.78); box-shadow: 0 14px 32px rgba(15,23,42,0.07); }
+    .lesson-vocab-card { position: relative; overflow: hidden; padding: 1.25rem; transition: transform 0.35s cubic-bezier(.22,1,.36,1), box-shadow 0.35s ease, border-color 0.35s ease; }
+    .lesson-vocab-card::after { content: ""; position: absolute; inset: -40% 45% auto -35%; height: 180%; background: linear-gradient(105deg, transparent, rgba(255,255,255,0.72), transparent); opacity: 0; transform: translateX(-120%) rotate(12deg); pointer-events: none; }
+    .lesson-vocab-card:hover { transform: translateY(-10px) scale(1.025); border-color: rgba(96,165,250,0.9); box-shadow: 0 24px 52px rgba(15,23,42,0.16); }
+    .lesson-vocab-card:hover::after { opacity: 1; transform: translateX(260%) rotate(12deg); transition: transform 0.8s ease, opacity 0.2s ease; }
+    .lesson-vocab-top { display: flex; align-items: center; justify-content: space-between; }
+    .lesson-vocab-emoji { display: inline-flex; align-items: center; justify-content: center; width: 2.7rem; height: 2.7rem; border-radius: 999px; background: #eff6ff; font-size: 1.25rem; }
+    .lesson-speak { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 999px; background: #eff6ff; cursor: pointer; transition: transform 0.2s ease, background 0.2s ease; }
+    .lesson-speak:hover, .lesson-speak.is-playing { transform: scale(1.08); background: #dbeafe; }
+    .lesson-vocab-card h3 { margin-top: 1.2rem; color: #0f172a; font-size: 1.3rem; font-weight: 700; }
+    .lesson-translation { margin-top: 0.35rem; color: #64748b; }
+    .lesson-example { display: grid; gap: 0.35rem; margin-top: 1.2rem; padding: 0.9rem; border-radius: 1rem; background: #f8fbff; color: #475569; font-size: 0.9rem; line-height: 1.55; }
+    .lesson-example strong { color: #1e3a8a; }
+    .lesson-script { display: grid; gap: 1rem; max-width: 62rem; }
+    .lesson-line { display: grid; grid-template-columns: 3.2rem 1fr; gap: 1rem; padding: 1rem; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .lesson-line:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(15,23,42,0.1); }
+    .lesson-line-alt { background: rgba(236, 253, 245, 0.82); }
+    .lesson-role { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; background: #bfdbfe; color: #1e3a8a; font-weight: 700; }
+    .lesson-line-alt .lesson-role { background: #a7f3d0; color: #065f46; }
+    .lesson-line-label { color: #64748b; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+    .lesson-sentence { margin-top: 0.35rem; color: #0f172a; font-size: 1.1rem; font-weight: 700; line-height: 1.7; cursor: pointer; }
+    .lesson-word { border-radius: 0.35rem; padding: 0.1rem 0.2rem; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+    .lesson-word:hover, .lesson-word.is-playing { background: #dbeafe; color: #1d4ed8; }
+    .lesson-line-body p { margin-top: 0.35rem; color: #64748b; font-size: 0.9rem; }
+    .lesson-practice-card { padding: 1.25rem; background: rgba(255,255,255,0.86); }
+    .lesson-practice-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.8rem; }
+    .lesson-practice-option { display: grid; gap: 0.35rem; padding: 1rem; border: 1px solid #dbeafe; border-radius: 1rem; background: #f8fbff; text-align: left; cursor: pointer; transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease; }
+    .lesson-practice-option:hover, .lesson-practice-option.is-selected { transform: translateY(-3px); background: #eff6ff; box-shadow: 0 10px 22px rgba(37,99,235,0.12); }
+    .lesson-practice-option span { color: #0f172a; font-weight: 700; }
+    .lesson-practice-option .lesson-practice-emoji { display: inline-flex; align-items: center; justify-content: center; width: 2.7rem; height: 2.7rem; border-radius: 999px; background: #eff6ff; font-size: 1.35rem; }
+    .lesson-practice-option strong { color: #0f172a; font-weight: 700; }
+    .lesson-practice-option small { color: #64748b; line-height: 1.5; }
+    .lesson-current-example { position: relative; margin-top: 1rem; padding: 1rem 4rem 1rem 1rem; border-radius: 1rem; background: #ecfdf5; }
+    .lesson-current-example span { color: #047857; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+    .lesson-current-example strong { display: block; margin-top: 0.4rem; color: #0f172a; font-size: 1.15rem; }
+    .lesson-current-example p { margin-top: 0.35rem; color: #64748b; }
+    .lesson-current-example .lesson-speak { position: absolute; top: 1rem; right: 1rem; }
+    .lesson-practice-pagination { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.25rem; color: #64748b; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; }
+    .lesson-page-button { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border: 1px solid #bfdbfe; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-size: 1rem; cursor: pointer; transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease; }
+    .lesson-page-button:hover { transform: translateY(-2px); background: #dbeafe; box-shadow: 0 8px 18px rgba(37,99,235,0.14); }
+    .lesson-page-button[hidden] { display: none; }
+    .lesson-summary { max-width: 80rem; margin: 0 auto 4rem; padding: 2.5rem 1.5rem; border-radius: 2rem; background: linear-gradient(135deg, #0f4c81, #0f766e); color: white; box-shadow: 0 20px 50px rgba(15,23,42,0.16); }
+    .lesson-summary .lesson-kicker { color: #bae6fd; }
+    .lesson-summary h2 { margin-top: 0.5rem; font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 700; }
+    .lesson-summary div { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+    .lesson-summary span { padding: 0.45rem 0.75rem; border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; background: rgba(255,255,255,0.12); }
+    .lesson-reveal { opacity: 0; filter: blur(8px); transform: translateY(42px) scale(0.92) rotateX(7deg); transform-origin: center bottom; transition: opacity 0.85s ease-out, filter 0.85s ease-out, transform 0.85s cubic-bezier(.22,1,.36,1); }
+    .lesson-reveal.visible { opacity: 1; filter: blur(0); transform: translateY(0) scale(1) rotateX(0); }
+    .lesson-hero .lesson-reveal { transition-delay: var(--lesson-delay, 0ms); }
+    .lesson-hero-emoji.visible { animation: lessonFloat 6s ease-in-out infinite; }
+    .lesson-vocab-card.lesson-reveal, .lesson-line.lesson-reveal { transition-delay: var(--lesson-delay, 0ms); }
+    @keyframes lessonFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes lessonDrift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(20px, -12px, 0) scale(1.05); } }
+    @media (max-width: 640px) { .lesson-hero-content { padding-top: 6rem; } .lesson-hero-emoji { margin-top: 3rem; } .lesson-line { grid-template-columns: 2.5rem 1fr; } .lesson-section { padding-top: 4rem; padding-bottom: 4rem; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="lesson-page text-slate-700 antialiased">
+  <div class="lesson-background" aria-hidden="true">
+    <div class="lesson-background-layer absolute left-[-4rem] top-0 h-80 w-80 rounded-full bg-blue-500/20 blur-3xl" data-parallax="0.08"></div>
+    <div class="lesson-background-layer absolute right-[-3rem] top-[20%] h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl" data-parallax="0.12"></div>
+    <div class="lesson-background-layer absolute bottom-[-5rem] left-[20%] h-[24rem] w-[24rem] rounded-full bg-indigo-400/10 blur-3xl" data-parallax="0.06"></div>
+  </div>
+  <main id="lessonApp"></main>
+  <script src="freeport-showcase.js"></script>
+</body>
+</html>

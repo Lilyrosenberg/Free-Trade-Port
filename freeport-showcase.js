@@ -7,7 +7,7 @@ const policyData = {
     },
     {
       title: '政策二：人才引进扶持',
-      summary: '2025年海南省“四方之才”汇聚计划领军人才、团队人才、国际人才引进项目申报评审工作，围绕海南自贸港建设实际需要，聚焦四大主导产业和“五向图强。”',
+      summary: '2025年海南省"四方之才"汇聚计划领军人才、团队人才、国际人才引进项目申报评审工作，围绕海南自贸港建设实际需要，聚焦四大主导产业和"五向图强。"',
       link: 'https://www.hnftp.gov.cn/xwzx/ywsd/202509/t20250918_3933292.html'
     },
     {
@@ -37,147 +37,137 @@ const policyData = {
 
 const schoolData = {
   zh: [
+    { name: '屯昌藤寨中心小学', demand: '调研中', difficulty: '调研中' },
+    { name: '新兴中心小学', demand: '调研中', difficulty: '调研中' },
+    { name: '榕仔中心小学', demand: '调研中', difficulty: '调研中' },
+    { name: '琼中乌石小学', demand: '调研中', difficulty: '调研中' },
+    { name: '中平小学', demand: '调研中', difficulty: '调研中' },
+    { name: '备用模块', demand: '策划中', difficulty: '策划中' }
+  ],
+  en: [
+    { name: 'Tunchang Tengzhai Central Elementary School', demand: 'Currently conducting research', difficulty: 'Currently conducting research' },
+    { name: 'Xinxing Central Elementary School', demand: 'Currently conducting research', difficulty: 'Currently conducting research' },
+    { name: 'Rongzi Central Elementary School', demand: 'Currently conducting research', difficulty: 'Currently conducting research' },
+    { name: 'Qiongzhong Wushi Elementary School', demand: 'Currently conducting research', difficulty: 'Currently conducting research' },
+    { name: 'Zhongping Elementary School', demand: 'Currently conducting research', difficulty: 'Currently conducting research' },
+    { name: 'Spare Module', demand: 'In the planning stages', difficulty: 'In the planning stages' }
+  ]
+};
+
+// 场景目录：用于主页展示所有入口
+const sceneCatalog = {
+  zh: [
     {
-      name: '屯昌藤寨中心小学',
-      demand: '调研中',
-      difficulty: '调研中'
+      id: 'welcome',
+      cover: '🏝️',
+      title: 'Welcome to Hainan',
+      description: '游客来到海南当地商店，与当地居民交流，并购买海南特色产品。',
+      scenes_count: 1
     },
     {
-      name: '新兴中心小学',
-      demand: '调研中',
-      difficulty: '调研中'
-    },
-    {
-      name: '榕仔中心小学',
-      demand: '调研中',
-      difficulty: '调研中'
-    },
-    {
-      name: '琼中乌石小学',
-      demand: '调研中',
-      difficulty: '调研中'
-    },
-    {
-      name: '中平小学',
-      demand: '调研中',
-      difficulty: '调研中'
-    },
-    {
-      name: '备用模块',
-      demand: '策划中',
-      difficulty: '策划中'
+      id: 'LiBrocard',
+      cover: '🧵',
+      title: 'Trade Talk: Li Brocade',
+      description: '走进海南黎锦，学习介绍文化产品和基础贸易表达。',
+      scenes_count: 1
     }
   ],
   en: [
     {
-      name: 'Tunchang Tengzhai Central Elementary School',
-      demand: 'Currently conducting research',
-      difficulty: 'Currently conducting research'
+      id: 'welcome',
+      cover: '🏝️',
+      title: 'Welcome to Hainan',
+      description: 'A visitor comes to a local shop in Hainan, communicates with residents, and buys local specialties.',
+      scenes_count: 1
     },
     {
-      name: 'Xinxing Central Elementary School',
-      demand: 'Currently conducting research',
-      difficulty: 'Currently conducting research'
-    },
-    {
-      name: 'Rongzi Central Elementary School',
-      demand: 'Currently conducting research',
-      difficulty: 'Currently conducting research'
-    },
-    {
-      name: 'Qiongzhong Wushi Elementary School',
-      demand: 'Currently conducting research',
-      difficulty: 'Currently conducting research'
-    },
-    {
-      name: 'Zhongping Elementary School',
-      demand: 'Currently conducting research',
-      difficulty: 'Currently conducting research'
-    },
-    {
-      name: 'Spare Module',
-      demand: 'In the planning stages',
-      difficulty: 'In the planning stages'
+      id: 'LiBrocard',
+      cover: '🧵',
+      title: 'Trade Talk: Li Brocade',
+      description: 'Learn to introduce Hainan Li brocade and practise practical trade expressions.',
+      scenes_count: 1
     }
   ]
 };
 
-const vocabData = [
-  {
-    word: 'welcome',
-    chinese: '欢迎',
-    example: 'Welcome to Hainan!',
-    translation: '欢迎来到海南！',
-    tone: 'bg-sky-100 text-sky-700'
+// 场景数据：每个场景包含自己的词汇、对话、练习
+const scenesData = {
+  welcome: {
+   
+      scenarioInfo: {
+        title: 'My First Free Trade English ',
+        subtitle: '六个关键词，围绕一个真实的小场景',
+        background: '游客来到海南当地商店，与当地居民交流，并购买海南特色产品。'
+      },
+      vocabData: [
+        { word: 'welcome', chinese: '欢迎', example: 'Welcome to Hainan!', translation: '欢迎来到海南！', tone: 'bg-sky-100 text-sky-700' },
+        { word: 'visitor', chinese: '游客、访客', example: 'The visitor is my friend.', translation: '这位游客是我的朋友。', tone: 'bg-emerald-100 text-emerald-700' },
+        { word: 'hometown', chinese: '家乡', example: 'This is my hometown.', translation: '这是我的家乡。', tone: 'bg-amber-100 text-amber-700' },
+        { word: 'local product', chinese: '当地产品、本地产品', example: 'This is a local product.', translation: '这是一个当地产品。', tone: 'bg-pink-100 text-pink-700' },
+        { word: 'price', chinese: '价格', example: 'What is the price?', translation: '多少钱？', tone: 'bg-violet-100 text-violet-700' },
+        { word: 'trade', chinese: '贸易、交易', example: 'Hainan trades with the world.', translation: '海南与世界进行贸易交流。', tone: 'bg-cyan-100 text-cyan-700' }
+      ],
+      dialogueData: [
+        { role: 'A', english: 'Welcome to Hainan!', chinese: '欢迎来到海南！' },
+        { role: 'B', english: 'Thank you! What is this?', chinese: '谢谢！这是什么？' },
+        { role: 'A', english: 'This is a local product from my hometown.', chinese: '这是我家乡的本地产品。' },
+        { role: 'B', english: 'How much is it?', chinese: '它多少钱？' },
+        { role: 'A', english: 'It is 20 yuan.', chinese: '它20元。' }
+      ],
+      challengeOptions: [
+        { label: 'coconut', sentence: 'This is a coconut from my hometown.', translated: '这是我家乡的椰子。' },
+        { label: 'tea', sentence: 'This is local tea.', translated: '这是当地茶叶。' },
+        { label: 'handicraft', sentence: 'This is a traditional handicraft.', translated: '这是传统手工艺品。' }
+      ]
+ 
   },
-  {
-    word: 'visitor',
-    chinese: '游客、访客',
-    example: 'The visitor is my friend.',
-    translation: '这位游客是我的朋友。',
-    tone: 'bg-emerald-100 text-emerald-700'
-  },
-  {
-    word: 'hometown',
-    chinese: '家乡',
-    example: 'This is my hometown.',
-    translation: '这是我的家乡。',
-    tone: 'bg-amber-100 text-amber-700'
-  },
-  {
-    word: 'local product',
-    chinese: '当地产品、本地产品',
-    example: 'This is a local product.',
-    translation: '这是一个当地产品。',
-    tone: 'bg-pink-100 text-pink-700'
-  },
-  {
-    word: 'price',
-    chinese: '价格',
-    example: 'What is the price?',
-    translation: '多少钱？',
-    tone: 'bg-violet-100 text-violet-700'
-  },
-  {
-    word: 'trade',
-    chinese: '贸易、交易',
-    example: 'Hainan trades with the world.',
-    translation: '海南与世界进行贸易交流。',
-    tone: 'bg-cyan-100 text-cyan-700'
+  LiBrocard:{
+   
+    scenarioInfo:{
+      title:'Trade Talk:Li Brocard',
+      subtitle:'从海南本地文化出发，学习更专业一点的英语贸易表达',
+      background:'走进海南黎锦，学会介绍文化产品。'
+    },
+    vocabData:[
+    {word:'Li Brocade',chinese:'黎锦',example:'This is Li brocade from Hainan.',translation:'这是海南黎锦。',tone:'bg-sky-100 text-sky-700',emoji:'🧵'},
+      {word:'material',chinese:'材料',example:'It is made of cotton thread.',translation:'这种材料是棉纱。',tone:'bg-emerald-100 text-emerald-700',emoji:'🧶'},
+      {word:'pattern',chinese:'图案',example:'The pattern tells a culture story.',translation:'这种图案讲述了一个文化故事。',tone:'bg-amber-100 text-amber-700',emoji:'🔶'},
+      {word:'craftsmanship',chinese:'工艺',example:'It shows fine traditional craftsmanship.',translation:'这种工艺非常精致。',tone:'bg-pink-100 text-pink-700',emoji:'🪡'},
+      {word:'unit price',chinese:'单价',example:'The unit price is 68 yuan.',translation:'这个产品的单价是68元。',tone:'bg-violet-100 text-violet-700',emoji:'🏷️'}
+    ],
+    dialogueData:[
+      {role:'G',english:'Welcome to our Hainan cultural booth.',chinese:'欢迎来到我们的海南文化展台！'},
+      {role:'V',english:'What is special about this scarf?',chinese:'这件围巾有什么特别的地方？'},
+      {role:'G',english:'It is handmade,and the patterns carry stories of Li culture.',chinese:'它是手工制作的，图案承载了黎族文化的故事。'},
+      {role:'V',english:'How much is one piece?',chinese:'一件多少钱？'},
+      {role:'G',english:'The unit price is 68 yuan.',chinese:'单价是68元。' }
+    ],
+    challengeOptions:[
+      {label:'order quantity',sentence:'What is your order quantity?',translated:'你的订单数量是多少？',emoji:'📦'},
+      {label:'customized design',sentence:'We can provide customized designs according to your needs.',translated:'我们可以根据您的需求提供定制设计。',emoji:'🎨'},
+      {label:'look forward to',sentence:'We look forward to receiving your oeder.',translated:'我们期待收到您的订单。',emoji:'📨'},
+      {label:'intangible cultural heritage',sentence:'Li brocade is an intangible cultural heritage of China.',translated:'黎锦是中国的非物质文化遗产。',emoji:'🏛️'},
+      {label:'handmade textile',sentence:'This is a handmade textile from Hainan.',translated:'这是来自海南的手工纺织品。',emoji:'🧵'},
+      {label:'overseas customer',sentence:'We have many overseas customers who love our products.',translated:'我们有很多海外客户喜欢我们的产品。',emoji:'🌍'},
+      {label:'business partner',sentence:'We are looking for reliable business partners.',translated:'我们正在寻找可靠的商业合作伙伴。',emoji:'🤝'},
+      {label:'wholesale price',sentence:'We offer competitive wholesale prices for bulk orders.',translated:'我们为大宗订单提供有竞争力的批发价格。',emoji:'💰'}
+    ]
+
+  
+}
+}
+
+// 获取当前场景数据的辅助函数
+function getCurrentScene() {
+  const params = new URLSearchParams(window.location.search);
+  const sceneId = params.get('scene') || 'welcome';
+  const sceneData = scenesData[sceneId];
+  if (sceneData && sceneData[currentLanguage]) {
+    return { id: sceneId, ...sceneData[currentLanguage] };
   }
-];
-
-const dialogueData = [
-  { role: 'A', english: 'Welcome to Hainan!', chinese: '欢迎来到海南！' },
-  { role: 'B', english: 'Thank you! What is this?', chinese: '谢谢！这是什么？' },
-  { role: 'A', english: 'This is a local product from my hometown.', chinese: '这是我家乡的本地产品。' },
-  { role: 'B', english: 'How much is it?', chinese: '它多少钱？' },
-  { role: 'A', english: 'It is 20 yuan.', chinese: '它20元。' }
-];
-
-const scenarioInfo = {
-  title: 'Welcome to Hainan',
-  subtitle: '六个关键词，围绕一个真实的小场景',
-  background: '游客来到海南当地商店，与当地居民交流，并购买海南特色产品。'
-};
-
-const challengeOptions = [
-  {
-    label: 'coconut',
-    sentence: 'This is a coconut from my hometown.',
-    translated: '这是我家乡的椰子。'
-  },
-  {
-    label: 'tea',
-    sentence: 'This is local tea.',
-    translated: '这是当地茶叶。'
-  },
-  {
-    label: 'handicraft',
-    sentence: 'This is a traditional handicraft.',
-    translated: '这是传统手工艺品。'
-  }
-];
+  const fallback = scenesData['welcome'][currentLanguage];
+  return { id: 'welcome', ...fallback };
+}
 
 const i18nMap = {
   zh: {
@@ -191,7 +181,7 @@ const i18nMap = {
     heroSecondaryButton: '查看学校档案',
     policyLabel: '政策叙事',
     policyTitle: '电子宣传册式政策展示',
-    policyDescription: '通过层层递进的卡片布局，让政策内容从“概览”过渡到“详情”，具备强烈的宣传册阅读感与滚动节奏。',
+    policyDescription: '通过层层递进的卡片布局，让政策内容从"概览"过渡到"详情"，具备强烈的宣传册阅读感与滚动节奏。',
     policyTipTitle: '阅读建议',
     policyTipText: '向下滚动时，内容会像翻页一样逐步展开，适合汇报和展示。',
     schoolsLabel: '学校档案',
@@ -199,8 +189,9 @@ const i18nMap = {
     schoolsDescription: '每一家学校都被置于专属档案卡片中，形成清晰的调研地图，适合做校际比较和汇总分析。',
     vocabLabel: '词汇播报',
     vocabTitle: '海南自贸港英语情境学习电子手册',
-    vocabDescription: '将单词列表改写为一本互动式学习手册，围绕 Welcome to Hainan 场景完成词汇、对话与练习的翻页体验。',
+    vocabDescription: '围绕多种场景完成词汇、对话与练习的翻页体验。',
     vocabStatus: '支持浏览器原生语音朗读',
+    vocabEnter: '点击进入电子手册',
     bookTitle: '电子手册 ·',
     pagePrev: '上一页',
     pageNext: '下一页',
@@ -211,7 +202,11 @@ const i18nMap = {
     practiceTitle: '单词替换练习',
     practiceSubtitle: '选择并朗读对应单词，强化图片化记忆',
     practiceWordLabel: 'word',
-    practiceCurrentLabel: 'current example'
+    practiceCurrentLabel: 'current example',
+    catalogTitle: '词汇场景目录',
+    catalogDesc: '选择一个场景，开始你的英语学习之旅。',
+    enterScene: '进入场景学习',
+    scenesCount: '个场景'
   },
   en: {
     navPolicy: 'Policy Narrative',
@@ -232,8 +227,9 @@ const i18nMap = {
     schoolsDescription: 'Each school is presented in its own profile card, forming a clear research map that is ideal for inter-school comparison and summary analysis.',
     vocabLabel: 'Vocabulary',
     vocabTitle: 'Hainan Free Trade Port English Scenario Study E-Manual',
-    vocabDescription: 'Rewriting the vocabulary list into an interactive study manual, completing the page-turning experience of vocabulary, dialogue, and practice around the Welcome to Hainan scenario.',
+    vocabDescription: 'Completing the page-turning experience of vocabulary, dialogue, and practice around the Welcome to Hainan scenario.',
     vocabStatus: 'Supports Browser Native Speech Playback',
+    vocabEnter: 'Enter the E-Manual',
     bookTitle: 'E-Manual ·',
     pagePrev: 'Previous',
     pageNext: 'Next',
@@ -244,16 +240,82 @@ const i18nMap = {
     practiceTitle: 'Word Replacement Practice',
     practiceSubtitle: 'Choose and pronounce the corresponding word to strengthen visual memorization',
     practiceWordLabel: 'word',
-    practiceCurrentLabel: 'current example'
+    practiceCurrentLabel: 'current example',
+    catalogTitle: 'Vocabulary Scene Catalog',
+    catalogDesc: 'Choose a scene to start your English learning journey.',
+    enterScene: 'Enter Scene Learning',
+    scenesCount: 'scenes'
   }
 };
 
-let currentBookPage = 0;
 let currentLanguage = document.documentElement.dataset.language || 'zh';
-let selectedChallenge = challengeOptions[0];
+let selectedChallenge = null;
+
+const lessonText = {
+  zh: {
+    back: '返回首页',
+    vocabulary: '场景词汇',
+    vocabularyHint: '点击单词或喇叭按钮，听一听标准发音。',
+    dialogue: '情境对话',
+    dialogueHint: '点击英文句子或单词，练习完整表达与重点发音。',
+    practice: '场景练习',
+    practiceHint: '选择一个词汇，完成句子替换练习。',
+    today: 'Today you\'ve learned',
+    speak: '播放发音',
+    choose: '选择词汇',
+    currentExample: '当前句子'
+  },
+  en: {
+    back: 'Back to Home',
+    vocabulary: 'Scene Vocabulary',
+    vocabularyHint: 'Click a word or the speaker button to hear its pronunciation.',
+    dialogue: 'Situational Dialogue',
+    dialogueHint: 'Click an English sentence or word to practise the full expression and key sounds.',
+    practice: 'Scene Practice',
+    practiceHint: 'Choose a vocabulary item to complete the sentence replacement exercise.',
+    today: "Today you've learned",
+    speak: 'Play pronunciation',
+    choose: 'Choose a word',
+    currentExample: 'Current sentence'
+  }
+};
+
+function getLessonLanguage() {
+  const language = new URLSearchParams(window.location.search).get('lang');
+  return language === 'en' ? 'en' : currentLanguage;
+}
+
+function getLessonScene() {
+  const sceneId = new URLSearchParams(window.location.search).get('scene') || 'welcome';
+  const source = scenesData[sceneId] || scenesData.welcome;
+  const language = getLessonLanguage();
+  const localized = source[language] || source.zh || source.en || source;
+  const catalogEntry = (sceneCatalog[language] || []).find(item => item.id === sceneId);
+  const scenarioInfo = {
+    emoji: catalogEntry?.cover || '🏝️',
+    ...localized.scenarioInfo
+  };
+
+  if (language === 'en' && !source.en && catalogEntry) {
+    scenarioInfo.title = catalogEntry.title;
+    scenarioInfo.subtitle = 'Six key words around a real-life situation';
+    scenarioInfo.background = catalogEntry.description;
+  }
+
+  return {
+    id: sceneId,
+    language,
+    ...localized,
+    scenarioInfo,
+    vocabulary: localized.vocabulary || localized.vocabData || [],
+    dialogue: localized.dialogue || localized.dialogueData || [],
+    exercise: localized.exercise || localized.challengeOptions || []
+  };
+}
 
 function renderPolicies() {
   const container = document.getElementById('policyList');
+  if (!container) return;
   const activePolicyData = policyData[currentLanguage];
   const policyTag = currentLanguage === 'zh' ? '政策亮点' : 'Policy Highlights';
   const policyLink = currentLanguage === 'zh' ? '查看原文' : 'View Source';
@@ -273,6 +335,7 @@ function renderPolicies() {
 
 function renderSchools() {
   const container = document.getElementById('schoolGrid');
+  if (!container) return;
   const activeSchoolData = schoolData[currentLanguage];
   const fileLabel = currentLanguage === 'zh' ? '档案' : 'Profile';
   const demandLabel = currentLanguage === 'zh' ? '需求：' : 'Need:';
@@ -293,173 +356,192 @@ function renderSchools() {
   `).join('');
 }
 
-function getBookPageMarkup(pageIndex) {
-  const text = i18nMap[currentLanguage];
-
-  if (pageIndex === 0) {
-    return `
-      <div class="book-page">
-        <div class="mb-4">
-          <h3 class="text-xl font-semibold text-slate-900">${text.cardTitle}</h3>
-          <p class="mt-1 text-sm text-slate-500">${text.cardSubtitle}</p>
-        </div>
-        <div class="grid gap-4 md:grid-cols-2">
-          ${vocabData.map(item => `
-            <div class="sticker-card ${item.tone} relative">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="text-lg font-semibold">${item.word}</div>
-                  <div class="mt-1 text-sm">${item.chinese}</div>
-                </div>
-                <button class="voice-btn relative inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-lg shadow-sm" type="button" data-utterance="${item.example}" aria-label="朗读${item.word}">🔊</button>
-              </div>
-              <div class="mt-3 rounded-xl bg-white/80 px-3 py-2 text-sm">
-                <div class="font-medium text-slate-800">${item.example}</div>
-                <div class="mt-1 text-slate-600">${item.translation}</div>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    `;
-  }
-
-  if (pageIndex === 1) {
-    return `
-      <div class="book-page">
-        <div class="mb-4">
-          <h3 class="text-xl font-semibold text-slate-900">${text.dialogueTitle}</h3>
-          <p class="mt-1 text-sm text-slate-500">${text.dialogueSubtitle}</p>
-        </div>
-        <div class="space-y-4">
-          ${dialogueData.map(item => {
-            const words = item.english.split(/(\s+)/).filter(Boolean).map(token => {
-              const isSpace = /^\s+$/.test(token);
-              if (isSpace) {
-                return token;
-              }
-              return `<span class="dialogue-word cursor-pointer rounded-md px-1 py-0.5 transition hover:bg-white/70 hover:text-blue-700" data-word="${token}">${token}</span>`;
-            }).join('');
-
-            return `
-              <div class="dialogue-row ${item.role === 'A' ? 'justify-start' : 'justify-end'}">
-                ${item.role === 'A' ? '<div class="dialogue-avatar bg-sky-200 text-sky-800">A</div>' : ''}
-                <div class="dialogue-bubble ${item.role === 'A' ? 'bg-sky-100 text-sky-900' : 'role-b bg-emerald-100 text-emerald-900'}" data-full-sentence="${item.english}">
-                  <div class="mb-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em]">${item.role}</div>
-                  <div class="font-semibold leading-7">${words}</div>
-                  <div class="mt-1 text-sm opacity-80">${item.chinese}</div>
-                </div>
-                ${item.role === 'B' ? '<div class="dialogue-avatar bg-emerald-200 text-emerald-800">B</div>' : ''}
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </div>
-    `;
-  }
-
-  return `
-    <div class="book-page">
-      <div class="mb-4">
-        <h3 class="text-xl font-semibold text-slate-900">${text.practiceTitle}</h3>
-        <p class="mt-1 text-sm text-slate-500">${text.practiceSubtitle}</p>
-      </div>
-      <div class="grid gap-4 md:grid-cols-3">
-        ${challengeOptions.map(option => `
-          <button type="button" class="practice-option rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm ${selectedChallenge.label === option.label ? 'ring-2 ring-blue-300' : ''}" data-utterance="${option.label}">
-            <div class="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">${text.practiceWordLabel}</div>
-            <div class="mt-2 text-lg font-semibold text-slate-900">${option.label}</div>
-            <div class="mt-2 text-sm text-slate-600">${option.translated}</div>
-          </button>
-        `).join('')}
-      </div>
-      <div class="mt-5 rounded-2xl border border-blue-100 bg-sky-50 p-4">
-        <div class="text-xs font-semibold uppercase tracking-[0.24em] text-sky-700">${text.practiceCurrentLabel}</div>
-        <div class="mt-2 text-lg font-semibold text-slate-900">${selectedChallenge.sentence}</div>
-        <div class="mt-2 text-sm text-slate-600">${selectedChallenge.translated}</div>
-      </div>
-    </div>
-  `;
+function getDialogueWords(sentence) {
+  return sentence.split(/(\s+)/).filter(Boolean).map(token => {
+    if (/^\s+$/.test(token)) return token;
+    return `<span class="lesson-word" data-word="${token}">${token}</span>`;
+  }).join('');
 }
 
-function renderVocabulary() {
-  const container = document.getElementById('vocabList');
-  const text = i18nMap[currentLanguage];
+function getVocabularyEmoji(item) {
+  if (item.emoji) return item.emoji;
+  const emojiMap = {
+    welcome: '👋',
+    visitor: '🧳',
+    hometown: '🏝️',
+    'local product': '🛍️',
+    price: '🏷️',
+    trade: '🤝'
+  };
+  return emojiMap[item.word] || '✦';
+}
 
-  container.innerHTML = `
-    <div class="book-shell">
-      <div class="mb-4 flex items-center justify-between gap-3">
-        <div>
-          <div class="text-sm font-semibold uppercase tracking-[0.22em] text-blue-600">${scenarioInfo.title}</div>
-          <div class="text-sm text-slate-500">${text.bookTitle} 01 / 03</div>
-        </div>
-        <div class="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-sky-700">${currentLanguage === 'zh' ? '翻页阅读' : 'Page Turn Reading'}</div>
-      </div>
-      <div class="book-stage">
-        <div id="bookViewport"></div>
-      </div>
-      <div class="mt-4 flex items-center justify-between gap-3">
-        <button id="prevBookButton" class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-blue-300 hover:text-blue-600" type="button">${text.pagePrev}</button>
-        <div id="bookPageCounter" class="rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700">01 / 03</div>
-        <button id="nextBookButton" class="rounded-full bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700" type="button">${text.pageNext}</button>
-      </div>
-    </div>
-  `;
+function getExerciseEmoji(item) {
+  const emojiMap = {
+    coconut: '🥥',
+    tea: '🍵',
+    handicraft: '🧶'
+  };
+  return item.emoji || emojiMap[item.label] || '✦';
+}
 
-  const bookViewport = document.getElementById('bookViewport');
-  const pageCounter = document.getElementById('bookPageCounter');
-  const prevButton = document.getElementById('prevBookButton');
-  const nextButton = document.getElementById('nextBookButton');
+function renderLessonPage() {
+  const container = document.getElementById('lessonApp');
+  if (!container) return;
 
-  function updateBookView() {
-    bookViewport.innerHTML = getBookPageMarkup(currentBookPage);
-    pageCounter.textContent = `${String(currentBookPage + 1).padStart(2, '0')} / 03`;
-    prevButton.style.visibility =
-    currentBookPage === 0 ? 'hidden' : 'visible';
-   nextButton.style.visibility =
-    currentBookPage === 2 ? 'hidden' : 'visible';
-    bookViewport.querySelectorAll('[data-utterance]').forEach(button => {
-      button.addEventListener('click', (event) => {
-        event.stopPropagation();
-        speakWord(button.getAttribute('data-utterance'), button);
-      });
-    });
+  const scene = getLessonScene();
+  const text = lessonText[scene.language];
+  selectedChallenge = scene.exercise[0] || null;
+  let exercisePage = 0;
+  const exercisePageSize = 3;
+  const exercisePageCount = Math.max(1, Math.ceil(scene.exercise.length / exercisePageSize));
 
-    bookViewport.querySelectorAll('.dialogue-word').forEach(word => {
-      word.addEventListener('click', (event) => {
-        event.stopPropagation();
-        speakWord(word.getAttribute('data-word'), word);
-      });
-    });
-
-    bookViewport.querySelectorAll('.dialogue-bubble').forEach(bubble => {
-      bubble.addEventListener('click', (event) => {
-        if (event.target.closest('.dialogue-word')) {
-          return;
-        }
-        speakWord(bubble.getAttribute('data-full-sentence'), bubble);
-      });
-    });
-
-    bookViewport.querySelectorAll('.practice-option').forEach(button => {
-      button.addEventListener('click', () => {
-        selectedChallenge = challengeOptions.find(item => item.label === button.getAttribute('data-utterance')) || challengeOptions[0];
-        updateBookView();
-      });
-    });
+  function getExercisePageMarkup() {
+    const pageItems = scene.exercise.slice(exercisePage * exercisePageSize, (exercisePage + 1) * exercisePageSize);
+    return pageItems.map(option => `
+      <button class="lesson-practice-option ${selectedChallenge && selectedChallenge.label === option.label ? 'is-selected' : ''}" type="button" data-exercise-label="${option.label}">
+        <span class="lesson-practice-emoji">${getExerciseEmoji(option)}</span>
+        <strong>${option.label}</strong>
+        <small>${option.translated}</small>
+      </button>
+    `).join('');
   }
 
-  prevButton.addEventListener('click', () => {
-    currentBookPage = Math.max(currentBookPage - 1, 0);
-    updateBookView();
-  });
+  container.innerHTML = `
+    <section class="lesson-hero lesson-reveal">
+      <div class="lesson-hero-content">
+        <a class="lesson-back lesson-reveal" style="--lesson-delay: 0ms" href="${scene.language === 'en' ? 'index-en.html' : 'index.html'}">← ${text.back}</a>
+        <div class="lesson-hero-emoji lesson-reveal" style="--lesson-delay: 100ms" aria-hidden="true">${scene.scenarioInfo.emoji || '🏝️ ✈️ ☁️ 🥥 🍵 🚢'}</div>
+        <p class="lesson-kicker lesson-reveal" style="--lesson-delay: 180ms">Hainan Free Trade Port English Learning</p>
+        <h1 class="lesson-reveal" style="--lesson-delay: 260ms">${scene.scenarioInfo.title}</h1>
+        <p class="lesson-subtitle lesson-reveal" style="--lesson-delay: 340ms">${scene.scenarioInfo.subtitle}</p>
+        <p class="lesson-description lesson-reveal" style="--lesson-delay: 420ms">${scene.scenarioInfo.background}</p>
+      </div>
+    </section>
 
+    <section class="lesson-section lesson-reveal" id="lesson-vocabulary">
+      <div class="lesson-section-heading">
+        <span class="lesson-index">01</span>
+        <div><p class="lesson-kicker">Vocabulary</p><h2>${text.vocabulary}</h2><p>${text.vocabularyHint}</p></div>
+      </div>
+      <div class="lesson-vocabulary-grid">
+        ${scene.vocabulary.map((item, index) => `
+          <article class="lesson-vocab-card lesson-reveal" style="--lesson-delay: ${index * 80}ms">
+            <div class="lesson-vocab-top"><span class="lesson-vocab-emoji">${getVocabularyEmoji(item)}</span><button class="lesson-speak" type="button" data-utterance="${item.word}" aria-label="${text.speak}">🔊</button></div>
+            <h3>${item.word}</h3><p class="lesson-translation">${item.chinese}</p>
+            <div class="lesson-example"><strong>${item.example}</strong><span>${item.translation}</span></div>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="lesson-section lesson-reveal" id="lesson-dialogue">
+      <div class="lesson-section-heading"><span class="lesson-index">02</span><div><p class="lesson-kicker">Dialogue</p><h2>${text.dialogue}</h2><p>${text.dialogueHint}</p></div></div>
+      <div class="lesson-script">
+        ${scene.dialogue.map((item, index) => `
+          <article class="lesson-line lesson-reveal ${index % 2 ? 'lesson-line-alt' : ''}" style="--lesson-delay: ${index * 100}ms">
+            <div class="lesson-role">${item.role}</div>
+            <div class="lesson-line-body"><div class="lesson-line-label">${item.role}</div><div class="lesson-sentence" data-full-sentence="${item.english}">${getDialogueWords(item.english)}</div><p>${item.chinese}</p></div>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="lesson-section lesson-reveal" id="lesson-practice">
+      <div class="lesson-section-heading"><span class="lesson-index">03</span><div><p class="lesson-kicker">Practice</p><h2>${text.practice}</h2><p>${text.practiceHint}</p></div></div>
+      <div class="lesson-practice-card">
+        <div class="lesson-practice-options" id="lessonPracticeOptions"></div>
+        <div class="lesson-current-example"><span>${text.currentExample}</span><strong id="lessonCurrentSentence">${selectedChallenge ? selectedChallenge.sentence : ''}</strong><p id="lessonCurrentTranslation">${selectedChallenge ? selectedChallenge.translated : ''}</p><button class="lesson-speak" type="button" data-current-sentence aria-label="${text.speak}">🔊</button></div>
+        <div class="lesson-practice-pagination">
+          <button class="lesson-page-button" id="lessonPracticePrev" type="button">←</button>
+          <span id="lessonPracticeCounter">01 / ${String(exercisePageCount).padStart(2, '0')}</span>
+          <button class="lesson-page-button" id="lessonPracticeNext" type="button">→</button>
+        </div>
+      </div>
+    </section>
+
+  `;
+
+  bindLessonInteractions(container, scene, text, {
+    getExercisePageMarkup,
+    getExercisePageCount: () => exercisePageCount,
+    getExercisePage: () => exercisePage,
+    setExercisePage: page => { exercisePage = page; }
+  });
+}
+
+function bindLessonInteractions(container, scene, text, exercisePager) {
+  const speakTargets = container.querySelectorAll('[data-utterance]');
+  speakTargets.forEach(button => button.addEventListener('click', () => speakWord(button.dataset.utterance, button)));
+
+  container.querySelectorAll('.lesson-word').forEach(word => word.addEventListener('click', event => {
+    event.stopPropagation();
+    speakWord(word.dataset.word, word);
+  }));
+
+  container.querySelectorAll('.lesson-sentence').forEach(sentence => sentence.addEventListener('click', event => {
+    if (event.target.closest('.lesson-word')) return;
+    speakWord(sentence.dataset.fullSentence, sentence);
+  }));
+
+  const currentSentence = container.querySelector('#lessonCurrentSentence');
+  const currentTranslation = container.querySelector('#lessonCurrentTranslation');
+  const currentButton = container.querySelector('[data-current-sentence]');
+  const optionsContainer = container.querySelector('#lessonPracticeOptions');
+  const previousButton = container.querySelector('#lessonPracticePrev');
+  const nextButton = container.querySelector('#lessonPracticeNext');
+  const pageCounter = container.querySelector('#lessonPracticeCounter');
+
+  function updateExercisePage() {
+    optionsContainer.innerHTML = exercisePager.getExercisePageMarkup();
+    const page = exercisePager.getExercisePage();
+    const pageCount = exercisePager.getExercisePageCount();
+    pageCounter.textContent = `${String(page + 1).padStart(2, '0')} / ${String(pageCount).padStart(2, '0')}`;
+    previousButton.hidden = page === 0;
+    nextButton.hidden = page === pageCount - 1;
+
+    optionsContainer.querySelectorAll('[data-exercise-label]').forEach(button => button.addEventListener('click', () => {
+      selectedChallenge = scene.exercise.find(item => item.label === button.dataset.exerciseLabel) || scene.exercise[0];
+      currentSentence.textContent = selectedChallenge.sentence;
+      currentTranslation.textContent = selectedChallenge.translated;
+      currentButton.dataset.utterance = selectedChallenge.sentence;
+      optionsContainer.querySelectorAll('[data-exercise-label]').forEach(item => item.classList.toggle('is-selected', item === button));
+    }));
+  }
+
+  previousButton.addEventListener('click', () => {
+    exercisePager.setExercisePage(Math.max(exercisePager.getExercisePage() - 1, 0));
+    updateExercisePage();
+  });
   nextButton.addEventListener('click', () => {
-    currentBookPage = Math.min(currentBookPage + 1, 2);
-    updateBookView();
+    exercisePager.setExercisePage(Math.min(exercisePager.getExercisePage() + 1, exercisePager.getExercisePageCount() - 1));
+    updateExercisePage();
   });
+  updateExercisePage();
+  currentButton.addEventListener('click', () => speakWord(currentButton.dataset.utterance, currentButton));
+}
 
-  updateBookView();
+function renderSceneCatalog() {
+  const container = document.getElementById('sceneGrid');
+  if (!container) return;
+  const text = i18nMap[currentLanguage];
+  const catalog = sceneCatalog[currentLanguage];
+  container.innerHTML = catalog.map((scene, index) => `
+    <a href="lesson.html?lang=${currentLanguage}&scene=${encodeURIComponent(scene.id)}" class="reveal story-card group block rounded-[1.5rem] border border-slate-200 bg-white/85 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+      <div class="mb-4 flex items-center justify-between">
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 text-lg shadow-sm">
+          ${scene.cover}
+        </div>
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Scene ${String(index + 1).padStart(2, '0')}</span>
+      </div>
+      <h4 class="text-lg font-semibold text-slate-900">${scene.title}</h4>
+      <p class="mt-2 text-sm leading-6 text-slate-600">${scene.description}</p>
+      <div class="mt-4 flex items-center gap-2 text-sm font-semibold text-blue-600 transition group-hover:text-blue-700">
+        ${text.enterScene}
+        <span class="transition group-hover:translate-x-1">→</span>
+      </div>
+    </a>
+  `).join('');
 }
 
 function speakWord(word, targetElement = null) {
@@ -490,7 +572,7 @@ function initReveal() {
     });
   }, { threshold: 0.2 });
 
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  document.querySelectorAll('.reveal, .lesson-reveal').forEach(el => observer.observe(el));
 }
 
 function applyLanguage(language) {
@@ -511,7 +593,7 @@ function applyLanguage(language) {
 
   renderPolicies();
   renderSchools();
-  renderVocabulary();
+  renderSceneCatalog();
 }
 
 function initParallax() {
@@ -530,31 +612,20 @@ function initParallax() {
 window.addEventListener('DOMContentLoaded', () => {
   renderPolicies();
   renderSchools();
-  renderVocabulary();
+  renderSceneCatalog();
+  renderLessonPage();
   initReveal();
   initParallax();
 });
 
-const observer = new IntersectionObserver((entries)=>{
-
-    entries.forEach(entry=>{
-
-        if(entry.isIntersecting){
-
-            entry.target.classList.add("visible");
-
-        }
-
-    });
-
-},{
-
-    threshold:0.2
-
-});
-
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, { threshold: 0.2 });
 
 document.querySelectorAll(
-".showcase-title, .showcase-desc,.route-track, .route-card,.main-section"
-)
-.forEach(el=>observer.observe(el));
+  ".showcase-title, .showcase-desc,.route-track, .route-card,.main-section"
+).forEach(el => observer.observe(el));
