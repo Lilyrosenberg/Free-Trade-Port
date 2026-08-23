@@ -3,6 +3,7 @@ const showcaseScenes = {
     title: 'KNOW HAINAN FREE TRADE PORT',
     titleChinese: '认识海南自贸港 · 一扇通往世界的大门',
     lead: '',
+    backgroundImage: './pictures/showcase1.png',
     introductions: [
       {
         chinese: '小朋友，你听过「自贸港」吗？',
@@ -29,8 +30,51 @@ const showcaseScenes = {
         english: 'Free Trade Port does not close Hainan off. It makes goods flow more freely, and many goods enjoy zero tariff.'
       }
     ]
+  },
+  hainanbackup: {
+    title: 'FREE TRADE PORT & US',
+    titleChinese:'自贸港跟我们有什么关系?',
+    lead:'',
+    backgroundImage: './pictures/showcase2.png',
+    introductions: [
+      {
+        chinese:'有了海南自贸港 我们的生活会发生什么变化呢？',
+        english: 'What changeswill the Hanian Free Trade Port bring to our lives?'
+      },
+      {
+        chinese:'自贸港建好了，我们海南会变得越来越热闹！ ',
+        english: 'When the Free Trade Port is built, Hainan will become more and more lively!'
+      },
+      {
+        chinese:'会有更多好吃的好玩的从世界各地运过来。 ',
+        english: 'More delicious food and fun things will come here from all over the world.'
+      },
+      {
+        chinese:'外国朋友也会来海南旅游、学习、交朋友。',
+        english: 'Foreign friends will also come to Hainan to travel, study, and make friends.'
+      },
+      {
+        chinese:'我们长大了，也可以在这里做很多有趣的工作，把海南的故事讲给全世界听！ ',
+        english: 'When we grow up, we can have many interesting jobs here and tell Hainan’s stories to the world !'
+      },
+      {
+        chinese:'海南是我们的家！我们爱海南！',
+        english: 'Hainan is our home! We love Hainan!'
+      }
+    ],
+    knowledge: [
+      {
+        title: 'Fun Fact 自贸小知识',
+        emoji: '🌏',
+        chinese: '海南自贸港的零关税政策，能让全球的美食和好物更快、更实惠地来到我们身边。',
+        english:'Thanks to the zero-tariff policy of Hainan Free Trade Port, global food and goods can reach us faster and more affordably.'
   }
-};
+]
+}
+
+}
+
+showcaseScenes['hainan-backup'] = showcaseScenes.hainanbackup;
 
 const showcaseState = {
   scene: null,
@@ -48,7 +92,7 @@ function renderShowcase() {
 
   const scene = showcaseState.scene;
   container.innerHTML = `
-    <section class="showcase-hero" data-reveal="hero">
+    <section class="showcase-hero" data-reveal="hero" style="--showcase-hero-image: url('${scene.backgroundImage || './pictures/showcase1.png'}')">
       <a class="showcase-back" href="index.html">← 返回首页</a>
       <div class="showcase-hero-content">
         <p class="showcase-eyebrow">Hainan Free Trade Port · Digital Handbook</p>

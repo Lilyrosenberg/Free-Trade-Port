@@ -62,14 +62,32 @@ const sceneCatalog = {
       cover: '🏝️',
       title: 'Welcome to Hainan',
       description: '游客来到海南当地商店，与当地居民交流，并购买海南特色产品。',
-      scenes_count: 1
+      scenes_count: 1,
+      template: 'lesson'
     },
     {
       id: 'LiBrocard',
       cover: '🧵',
       title: 'Trade Talk: Li Brocade',
       description: '走进海南黎锦，学习介绍文化产品和基础贸易表达。',
-      scenes_count: 1
+      scenes_count: 1,
+      template: 'lesson'
+    },
+    {
+      id: 'hainan',
+      cover: '🌏',
+      title: 'Know Hainan Free Trade Port',
+      description: '认识海南自贸港，了解一扇通往世界的大门。',
+      scenes_count: 1,
+      template: 'showcase'
+    },
+    {
+      id: 'hainan-backup',
+      cover: '📖',
+      title: 'Free Trade Port & Us',
+      description: '了解海南自贸港会怎样影响我们的生活与未来。',
+      scenes_count: 1,
+      template: 'showcase'
     }
   ],
   en: [
@@ -78,14 +96,32 @@ const sceneCatalog = {
       cover: '🏝️',
       title: 'Welcome to Hainan',
       description: 'A visitor comes to a local shop in Hainan, communicates with residents, and buys local specialties.',
-      scenes_count: 1
+      scenes_count: 1,
+      template: 'lesson'
     },
     {
       id: 'LiBrocard',
       cover: '🧵',
       title: 'Trade Talk: Li Brocade',
       description: 'Learn to introduce Hainan Li brocade and practise practical trade expressions.',
-      scenes_count: 1
+      scenes_count: 1,
+      template: 'lesson'
+    },
+    {
+      id: 'hainan',
+      cover: '🌏',
+      title: 'Know Hainan Free Trade Port',
+      description: 'Discover Hainan Free Trade Port, a gateway connecting the island with the world.',
+      scenes_count: 1,
+      template: 'showcase'
+    },
+    {
+      id: 'hainan-backup',
+      cover: '📖',
+      title: 'Free Trade Port & Us',
+      description: 'Discover how the Hainan Free Trade Port may shape our lives and future.',
+      scenes_count: 1,
+      template: 'showcase'
     }
   ]
 };
@@ -521,13 +557,22 @@ function bindLessonInteractions(container, scene, text, exercisePager) {
   currentButton.addEventListener('click', () => speakWord(currentButton.dataset.utterance, currentButton));
 }
 
+/**
+ * 渲染场景目录函数
+ * 根据当前语言设置，动态生成并渲染场景卡片列表
+ */
 function renderSceneCatalog() {
+  // 获取场景网格容器元素
   const container = document.getElementById('sceneGrid');
+  // 如果容器不存在则直接返回
   if (!container) return;
+  // 获取当前语言对应的国际化文本
   const text = i18nMap[currentLanguage];
+  // 获取当前语言对应的场景目录数据
   const catalog = sceneCatalog[currentLanguage];
+  // 将场景数据转换为HTML字符串并插入容器
   container.innerHTML = catalog.map((scene, index) => `
-    <a href="lesson.html?lang=${currentLanguage}&scene=${encodeURIComponent(scene.id)}" class="reveal story-card group block rounded-[1.5rem] border border-slate-200 bg-white/85 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+    <a href="${scene.template === 'showcase' ? 'showcase.html' : 'lesson.html'}?lang=${currentLanguage}&scene=${encodeURIComponent(scene.id)}" class="reveal story-card group block rounded-[1.5rem] border border-slate-200 bg-white/85 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
       <div class="mb-4 flex items-center justify-between">
         <div class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 text-lg shadow-sm">
           ${scene.cover}
