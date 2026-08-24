@@ -88,7 +88,15 @@ const sceneCatalog = {
       description: '了解海南自贸港会怎样影响我们的生活与未来。',
       scenes_count: 1,
       template: 'showcase'
-    }
+    },
+    {
+  id: 'trade-dispute',
+  cover: '⚖️',  // 或者用 '📖' 或其他你喜欢的图标
+  title: 'TRADE DISPUTE',
+  description: '通过一个贸易纠纷案例，了解沟通、规则与合作的重要性。',
+  scenes_count: 1,
+  template: 'showcase'  // 重要：必须是 'showcase'
+}
   ],
   en: [
     {
@@ -122,7 +130,16 @@ const sceneCatalog = {
       description: 'Discover how the Hainan Free Trade Port may shape our lives and future.',
       scenes_count: 1,
       template: 'showcase'
-    }
+    },
+    {
+  id: 'trade-dispute',
+  cover: '⚖️',
+  title: 'TRADE DISPUTE',
+  description: 'Explore how communication, rules, and cooperation can resolve a trade dispute.',
+  scenes_count: 1,
+  template: 'showcase'  // 重要：必须是 'showcase'
+}
+    
   ]
 };
 

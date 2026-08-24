@@ -39,7 +39,7 @@ const showcaseScenes = {
     introductions: [
       {
         chinese:'有了海南自贸港 我们的生活会发生什么变化呢？',
-        english: 'What changeswill the Hanian Free Trade Port bring to our lives?'
+        english: 'What changes will the Hanian Free Trade Port bring to our lives?'
       },
       {
         chinese:'自贸港建好了，我们海南会变得越来越热闹！ ',
@@ -70,11 +70,94 @@ const showcaseScenes = {
         english:'Thanks to the zero-tariff policy of Hainan Free Trade Port, global food and goods can reach us faster and more affordably.'
   }
 ]
+},
+tradeDispute: {
+  type: 'comic',          // 新增类型标记
+  title: 'TRADE DISPUTE',
+  titleChinese: '一次贸易纠纷，如何找到公平的解决办法',
+  lead:'',  // 可选项
+  backgroundImage: './pictures/comic1.png',  // 标题背景图
+  story: [                // 替代 introductions 和 knowledge
+    {
+      
+      english: 'The little monkey picks a basket of coconuts and heads to the town market.',
+      chinese: '小猴子摘了一篮椰子，来到小镇集市。'
+    },
+    {
+      english:'He wants to trade for some bananas.',
+      chinese: '它想换一些香蕉回去。'
+    },
+    {
+      english:'He sees the little bear selling bananas and asks:',
+      chinese: '它看到小熊在卖香蕉，就问：'
+    },
+    {
+      image: './pictures/comic2.png',   // 可选项，没有就不显示图
+      english:'"Can I trade tow coconuts for three bananas from you?"',
+      chinese:'"我用两个椰子换你三根香蕉，好不好呀？“'
+    },
+    {
+      english:'The little panda counts the bananas and says:',
+      chinese: '小熊数了数说：'
+    },
+    {
+      english:'"But my bananas are shipped from far away.Shipping costs are high.I would lose money if I give you three bananas."',
+      chinese:'"可是我的香蕉是从很远的地方运来的，运费很贵呢。换三根的话，我要亏本啦。“'
+    },
+    {
+      image: './pictures/comic3.png',
+      english:'The little monkey grows anxious:"What can we do then?"',
+      chinese:'小猴子有点急:"那怎么办呀?"'
+    },
+    {
+      english:'A nearby little rabbit overhears them and walks over,saying:',
+      chinese:'旁边的小兔子听到了，走过来说：'
+    },
+    {
+      english:'"Take it ease.Let‘s talk about it first.',
+      chinese:'"你们不要着急呀，可以商量一下呀。“'
+    },
+    {
+      english:'The little monkey thinks for a moment and says:',
+      chinese:'小猴子想了一下，说：'
+    },
+    {
+      english:'"How about three coconuts for tow bananas?"',
+      chinese:'"那我用三个椰子换两根香蕉，可以吗?"'
+    },
+    {
+      image: './pictures/comic4.png',
+      english:'“One more coconut-could you set one portion aside for me?"',
+      chinese:'”再加一个椰子，你多帮我留一份？"'
+    },
+    {
+      english:'The little panda smiles:',
+      chinese:'小熊笑了：'
+    },
+    {
+      english:'"Alright!Three coconuts for two bananas.It‘s a deal!"',
+      chinese:'"好吧！三个椰子换两根香蕉，成交！"'
+    },
+    {
+      english:'They shake hands happily.',
+      chinese:'他们开心地握了握手。'
+    },
+    {
+      english:'The little rabbit says:"Give a little,so everyone gets some fruit!"',
+      chinese:'小兔子说：“互相让一步，大家都有水果吃啦！”'
+    },
+    {
+      english:'Fair trade-An exchange where everyone wins!',
+      chinese:'公平交易—大家都开心的交换！'
+    }
+    // ... 更多段落
+  ]
 }
 
 }
 
 showcaseScenes['hainan-backup'] = showcaseScenes.hainanbackup;
+showcaseScenes['trade-dispute'] = showcaseScenes.tradeDispute;
 
 const showcaseState = {
   scene: null,
@@ -87,10 +170,41 @@ function getShowcaseScene() {
 }
 
 function renderShowcase() {
-  const container = document.getElementById('showcaseApp');
+  const container = document.getElementById('showcaseApp'); 
   if (!container) return;
+  const scene= showcaseState.scene = getShowcaseScene();
+ 
 
-  const scene = showcaseState.scene;
+  if(scene.type === 'comic') {
+     container.innerHTML = `
+      <section class="showcase-hero" data-reveal="hero" style="--showcase-hero-image: url('${scene.backgroundImage || './pictures/comic1.png'}')">
+      <a class="showcase-back" href="index.html">← 返回首页</a>
+      <div class="showcase-hero-content">
+        <p class="showcase-eyebrow">Hainan Free Trade Port · Digital Handbook</p>
+        <h1 class="showcase-title">${scene.title}<small>${scene.titleChinese}</small></h1>
+        <p class="showcase-lead">${scene.lead}</p>
+      </div>
+    </section>
+
+     <section class="showcase-section showcase-intro-section" aria-labelledby="story-heading">
+        <div class="showcase-section-heading" data-reveal="section">
+          <h2 id="story-heading">📖 故事开始</h2>
+        </div>
+        <div class="intro-list">
+          ${scene.story.map((item, index) => `
+            <article class="intro-block" data-reveal="intro" style="--showcase-delay: ${index * 150}ms">
+            <p class="intro-chinese" data-reveal="chinese" style="--showcase-delay: ${index * 150 + 100}ms">${item.chinese}</p>
+          <div data-reveal="english" style="--showcase-delay: ${index * 150 + 250}ms">
+          ${renderSpeakableSentence(item.english, 'intro-english')}
+          </div>
+              ${item.image ? `<img src="${item.image}" class="story-image" data-reveal="image" style="--showcase-delay: ${index * 150 + 450}ms" loading="lazy" alt="">` : ''}
+            </article>
+          `).join('')}
+        </div>
+      </section>
+    `;
+  }
+  else {
   container.innerHTML = `
     <section class="showcase-hero" data-reveal="hero" style="--showcase-hero-image: url('${scene.backgroundImage || './pictures/showcase1.png'}')">
       <a class="showcase-back" href="index.html">← 返回首页</a>
@@ -135,7 +249,7 @@ function renderShowcase() {
 
   `;
 }
-
+}
 function renderSpeakableSentence(sentence, className) {
   const words = sentence.split(/(\s+)/).filter(Boolean).map(token => {
     if (/^\s+$/.test(token)) return token;
